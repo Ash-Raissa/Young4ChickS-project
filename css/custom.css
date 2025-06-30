@@ -1,0 +1,25 @@
+html{
+    scroll-behavior: smooth;
+}
+
+ input.form-control,
+  select.form-select {
+    border-radius: 15px;
+  }
+
+
+.custom-footer {
+    background-color: rgb(52, 121, 52);
+    color: #ffffff;
+}
+
+
+
+
+
+
+
+
+
+
+

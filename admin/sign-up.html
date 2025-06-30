@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+    <div class="signup-container">
+        <h2> Create Account </h2>
+        <form id="signup-form">
+          
+            <input type="text" id="fName" name="fName" placeholder="First Name" required> <br>
+
+            <input type="text" id="mName" name="mName" placeholder="Middle Name"> <br>
+
+            <input type="text" id="lName" name="lName" placeholder="Last Name" required> <br>
+
+            <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="Phone Number" required> <br>
+
+
+            <input type="email" id="email" name="email" placeholder="Enter your email" required> <br>
+
+            <input type="password" id="password" name="password" placeholder="Enter password (at least 8 characters)"
+                minlength="8" required>
+            <p id="passwordError" style="color: rgb(240, 64, 64); font-size: 0.7em;"></p>
+
+            <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm password"
+                minlength="8" required><br>
+
+            <div class="Remember me">
+                <input type="checkbox" id="remember-me" name="remember-me">
+                <label for="remember-me">Remember me</label>
+            </div>
+
+            <button type="button" id="signBtn">Sign Up</button><br>
+
+            <div>
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">I agree to the <a href="terms.html" target="_blank">Terms and Conditions</a></label>
+            </div>
+        </form>
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+
+
+<script>
+    document.getElementById("signBtn").addEventListener("click", function (event) {
+        event.preventDefault();
+
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+        const errorDisplay = document.getElementById("passwordError");
+
+        // Clear previous error message
+        errorDisplay.textContent = "";
+
+        // Validate password length
+        if (password.length < 8) {
+            errorDisplay.textContent = "Password must be at least 8 characters long.";
+            return;
+        }
+
+        // Validate password match
+        if (password !== confirmPassword) {
+            errorDisplay.textContent = "Passwords do not match.";
+            return;
+        }
+
+        // Redirect to login page if all validations pass
+        window.location.href = "login.html";
+    });
+</script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Young4ChickS</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+
+    <link href="css/custom.css" rel="stylesheet">
+
+    <!-- Font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg shadow-sm sticky-top" style="background-color: #ffffff; padding: 10px 25px;">
+        <a class="navbar-brand" href="#" style="color: #3e8e41; font-size: 30px; font-weight: bold;">Young4ChickS</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav align-items-center">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html"
+                        style="color: #3e8e41; font-weight: 500; text-decoration: underline;">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#about" style="color:#3e8e41 ; font-weight: 500;">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#register" style="color: #3e8e41; font-weight: 500;">Register</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#request" style="color: #3e8e41; font-weight: 500;">Chick
+                        Request</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/admin/login.html" style="color:#3e8e41 ; font-weight: 500;">Login</a>
+                </li>
+                <li class="nav-item ms-2">
+                    <a class="btn" href="/admin/sign-up.html" style="background-color:#3e8e41; color: #ffffff; 
+             padding: 10px; border-radius: 20px; font-weight: 500;">
+                        Sign Up
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+
+    <!-- Hero section -->
+    <section style="background-color: #e9f5ec; padding: 80px 0;">
+        <div class="container text-center">
+            <h1 style="color: #3e8e41; font-size: 2rem; font-weight: bold;">Welcome to Young4ChickS</h1>
+            <p style="font-size: 1.2rem; margin-top: 20px; color:#555;">
+                Young4ChickS is an urban brooder initiative founded by the Youth Member of Parliament to equip youth
+                (aged 18-30)
+                with tools to build wealth and actively engage in the money economy. We provide access to quality
+                chicks, feeds,
+                and mentorship enabling young urban farmers to kickstart sustainable poultry ventures.
+            </p>
+            <a href="#register" class="btn mt-4" style="background-color:#3e8e41; color: #ffffff; 
+             padding: 5px; border-radius: 25px; font-weight: 500;">
+                Register
+            </a>
+            <a href="#request" class="btn mt-4" style="background-color:#3e8e41; color: #ffffff; 
+             padding: 5px; border-radius: 25px; font-weight: 500;">
+                Request Form
+            </a>
+        </div>
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="d-flex justify-content-center align-items-center text-center"
+        style="min-height: 60vh; padding: 80px 0; background-color: #ffffff;">
+        <div class="container">
+
+            <!-- Text Column -->
+            <!-- <div class="col-md-6"> -->
+            <h2 style="color: #3e8e41; font-weight: bold; font-size: 2rem;">
+                About Young4Chick
+            </h2>
+
+            <p style="margin-top: 20px; font-size: 1.1rem; color: #444;">
+                Young4Chick is a youth-led urban brooder initiative founded by the Youth Member of
+                Parliament. It targets young people aged 18-30 to help them participate in wealth creation
+                and the money economy through poultry farming.
+            </p>
+            <p style="font-size: 1.1rem; color: #444;">
+                We supply chicks on request, provide accessible feed options, and support farmers with
+                record-keeping, mentorship, and a structured distribution system. With fixed pricing,
+                startup kits, and a well-organized tracking process, we make it easier for young people to
+                thrive in poultry farming.
+            </p>
+        </div>
+
+        </div>
+        </div>
+    </section>
+
+    <!-- Farmer Registration Section -->
+    <section id="register" style="background-color: #dbfae1; padding: 60px;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+
+                    <h3 class="text-center mb-4" style="color: #3e8e41;">Farmer Registration Form</h3>
+
+                    <!-- Card Layout -->
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+
+                            <form id="registrationForm">
+                                <!-- First Name & Last Name -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <input type="text" id="fName" class="form-control " placeholder="First Name"
+                                            required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <input type="text" id="lName" class="form-control" placeholder="Last Name"
+                                            required>
+                                    </div>
+                                </div>
+
+                                <!-- Gender & Age -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <select class="form-select" id="gender" name="gender" required>
+                                            <option value="">Gender</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <input type="number" id="age" class="form-control" placeholder="Age (18-30)"
+                                            required>
+                                    </div>
+                                </div>
+
+                                <!-- National ID Number -->
+                                <div class="mb-3">
+                                    <input type="text" id="nin" class="form-control" placeholder="National ID Number"
+                                        required>
+                                </div>
+
+                                <!-- Phone & Email -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <input type="tel" id="phoneNumber" class="form-control"
+                                            placeholder="Phone Number" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <input type="email" id="email" class="form-control" placeholder="Email Address"
+                                            required>
+                                    </div>
+                                </div>
+
+                                <!-- Address -->
+                                <div class="mb-3">
+                                    <input type="text" id="address" class="form-control"
+                                        placeholder="Residential Address" required>
+                                </div>
+
+                                <!-- Recommender Name & NIN -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <input type="text" id="recName" class="form-control"
+                                            placeholder="Recommender's Name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <input type="text" id="recNin" class="form-control"
+                                            placeholder="Recommender's NIN" required>
+                                    </div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="d-grid mt-3">
+                                    <button type="submit" id="submitBtn" class="btn"
+                                        style="background-color: #3e8e41; color: white; border-radius: 20px;">
+
+                                        Register Farmer
+                                    </button>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chick Request Form -->
+    <section id="request" style="background-color: #fff; padding: 60px;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+
+                    <h3 class="text-center mb-4" style="color: #3e8e41;">Chick Request Form</h3>
+
+                    <!-- Card Layout -->
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+
+                            <form>
+                                <!-- First Name & Last Name -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <input type="text" class="form-control " placeholder="First Name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <input type="text" class="form-control" placeholder="Last Name" required>
+                                    </div>
+                                </div>
+
+                                <!-- Type of farmer & Age -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <select class="form-select" id="farmerType" name="farmerType"
+                                            placeholder="Type of Farmer" required>
+                                            <option value="">Select</option>
+                                            <option value="starter">Starter</option>
+                                            <option value="returning">Returning</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md mb-3">
+                                        <input type="number" class="form-control" id="farmerAge" name="farmerAge"
+                                            placeholder="18-30" min="18" max="30" required>
+                                    </div>
+                                </div>
+
+
+                                <!-- Quantity and Type of Chicks -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <input type="number" class="form-control" id="numChicks" name="numChicks"
+                                            placeholder="e.g. 100" min="100" max="500" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <select class="form-select" id="chickType" name="chickType"
+                                            placeholder="Type of Chicks" required>
+                                            <option value="">Select</option>
+                                            <option value="broilers">Broilers</option>
+                                            <option value="layers">Layers</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Phone & Email -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <input type="tel" class="form-control" placeholder="Phone Number" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <input type="email" class="form-control" placeholder="Email Address" required>
+                                    </div>
+                                </div>
+
+                                <!-- Address -->
+                                <div class="mb-3">
+                                    <input type="text" class="form-control" placeholder="Residential Address" required>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="d-grid mt-3">
+                                    <button type="submit" class="btn"
+                                        style="background-color: #3e8e41; color: white; border-radius: 20px;">
+
+                                        Submit Request
+                                    </button>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <footer class="custom-footer py-4 mt-5">
+        <div class="container">
+            <div class="row">
+
+                <!-- Platform Name -->
+                <div class="col-md-4 mb-3">
+                    <h5>Young4ChickS</h5>
+                    <p>Empowering urban youth through poultry farming.</p>
+
+
+                    <div class="d-flex justify-content-left gap-3 mt-3">
+                        <a href="#" class="text-white fs-6"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white fs-6"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white fs-6"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white fs-6"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+
+
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-md-4 mb-3">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="#about" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="#regiter" class="text-white text-decoration-none">Register</a></li>
+                        <li><a href="#request" class="text-white text-decoration-none">Request Chicks</a></li>
+                        <li><a href="/admin/login.html" class="text-white text-decoration-none">Login</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info and Address -->
+                <div class="col-md-4 mb-3">
+                    <h6>Contact</h6>
+                    <p>Email: support@young4chicks.org</p>
+                    <p>Tel: +256 707299304</p>
+                    <p>Location: Kampala, Uganda</p>
+                </div>
+
+
+            </div>
+
+            <div class="text-center pt-3 border-top border-white mt-3">
+                <p class="mb-0">© 2025 Young4Chicks. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/formHandler.js"></script>
+
+</body>
+
+
+</html>
