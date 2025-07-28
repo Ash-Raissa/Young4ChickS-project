@@ -1,0 +1,153 @@
+extends ./layout
+
+block content
+  .container-fluid
+    // ✅ Flash Messages Here
+    if success && success.length
+      .alert.alert-success.alert-dismissible.fade.show(role='alert')
+        | #{success[0]}
+        button.btn-close(type='button', data-bs-dismiss='alert', aria-label='Close')
+
+    if error && error.length
+      .alert.alert-danger.alert-dismissible.fade.show(role='alert')
+        | #{error[0]}
+        button.btn-close(type='button', data-bs-dismiss='alert', aria-label='Close')
+
+    .d-flex.justify-content-between.align-items-center.mb-4
+      h1 Stock Management
+      .btn-group
+        button.btn.btn-primary.mr-2(
+          type='button' 
+          data-bs-toggle='modal' 
+          data-bs-target='#addChickStockModal'
+        )
+          i.fas.fa-plus.mr-1
+          |  Add Chick Stock
+        button.btn.btn-success(
+          type='button'
+          data-bs-toggle='modal'
+          data-bs-target='#addFeedStockModal'
+        )
+          i.fas.fa-plus.mr-1
+          |  Add Feed Stock
+    .row
+      // Chick Stock Column
+      .col-12
+        .card
+          .card-header.bg-primary.text-white
+            h3.mb-0
+              |  Chick Stock
+          .card-body
+            table.table.table-striped
+              thead
+                tr
+                  th Category
+                  th Type
+                  th Quantity
+                  th arrival Date
+                  th Age (Days)
+                  th Source
+              tbody
+                each stock in chickStock
+                  tr
+                    td= stock.category
+                    td= stock.type
+                    td= stock.quantity
+                    td= stock.arrivalDate.toDateString()
+                    td= stock.ageInDays
+                    td= stock.source
+                    td
+                      button.btn.btn-sm.btn-info Edit
+                      |  
+                      button.btn.btn-sm.btn-danger Delete
+
+      // Feed Stock Column
+    .row
+      .col-12
+        .card
+          .card-header.bg-success.text-white
+            h3.mb-0
+              |  Feed Stock
+          .card-body
+            table.table.table-striped
+              thead
+                tr
+                  th Type
+                  th Quantity
+                  th Stock Date
+                  th Source(Supplier)
+                  th Actions
+              tbody
+                each feed in feedStock
+                  tr
+                    td= feed.type
+                    td= feed.quantity
+                    td= feed.stockDate
+                    td= feed.source
+                    td
+                      button.btn.btn-sm.btn-info Edit
+                      |  
+                      button.btn.btn-sm.btn-danger Delete
+
+  // Chick Stock Modal
+  #addChickStockModal.modal.fade(tabindex='-1', aria-labelledby='addChickStockModalLabel', aria-hidden='true')
+    .modal-dialog
+      .modal-content
+        .modal-header
+          h5#addChickStockModalLabel.modal-title Add Chick Stock
+          button.btn-close(type='button', data-bs-dismiss='modal', aria-label='Close')
+        .modal-body
+          form(method='POST' action='/manager/add-stock')
+            .form-group
+              label(for='chickType') Type:
+              select#chickType.form-control(type='text' name='type')
+                option(value='') Select Type
+                option(value='broiler') Broiler
+                option(value='layer') Layer
+            .form-group
+              label(for='chickCategory') Category:
+              select#chickCategory.form-control(name='category')
+                option(value='') Select Category
+                option(value='exotic') Exotic
+                option(value='local') Local
+            .form-group
+              label(for='chickQuantity') Quantity:
+              input#chickQuantity.form-control(type='number' name='quantity' min='1')
+            .form-group
+              label(for='arrivalDate') Arrival Date:
+              input#arrivalDate.form-control(type='date' name='arrivalDate')
+            .form-group
+              label(for='chickAge') Age (Days):
+              input#chickAge.form-control(type='number' name='ageInDays' min='0')
+            .form-group
+              label(for='source') Source(supplier):
+              input#source.form-control(type='text' name='source')
+            button.btn.btn-primary(type='submit') Add Stock
+
+  //- // Feed Stock Modal
+  #addFeedStockModal.modal.fade(tabindex='-1', aria-labelledby='addFeedStockModalLabel', aria-hidden='true')
+    .modal-dialog
+      .modal-content
+        .modal-header
+          h5#addFeedStockModalLabel.modal-title Add Feed Stock
+          button.btn-close(type='button', data-bs-dismiss='modal', aria-label='Close')
+        .modal-body
+          form(method='POST' action='/manager/add-feed')
+            .form-group
+              label(for='type') Type:
+              select#feedType.form-control(type='text' name='type')
+                option(value='') Select Type
+                option(value='starter') Starter
+                option(value='grower') Grower
+                option(value='finisher') Finisher
+                option(value='layer') Layer
+            .form-group
+              label(for='quantity') Quantity (bags):
+              input#feedQuantity.form-control(type='number' name='quantity' min='1')
+            .form-group
+              label(for='stockDate') Stock Date:
+              input#stockDate.form-control(type='date' name='stockDate')
+            .form-group
+              label(for='source') Source (supplier):
+              input#source.form-control(type='text' name='source')
+            button.btn.btn-success(type='submit') Add Feed

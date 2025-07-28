@@ -1,0 +1,308 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/*  Navbar Styles */
+.top-navbar {
+  background-color: #f3e2d3;
+
+}
+
+.nav-item {
+  transition: background-color 0.3s ease-in-out;
+  
+}
+
+/* Brand styling */
+.myBrand {
+  font-size: 30px;
+  font-weight: bold;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-left: 5px;
+}
+
+#eligibility {
+  background-color: #f3e2d3;
+
+}
+
+/* CSS */
+.navbar-brand {
+  font-size: 30px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.brand-part1 {
+  color: green; 
+}
+
+.brand-part2 {
+  color: #e67e22;
+}
+
+
+/* Navbar links */
+.myLink {
+  color: green;
+  font-weight: 500;
+
+}
+
+.nav-item:hover {
+  color: #055217;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Login Button */
+#login-btn {
+  background-color: rgb(7, 114, 7);
+  color: white;
+  padding: 2px 5px;
+  border-radius: 10px;
+  font-weight: 400;
+}
+
+#login-btn:hover {
+  background-color:rgb(155, 221, 155);
+}
+
+/* Icon Styling */
+.icon-black {
+  color: white;
+  margin-right: 5px;
+}
+
+/* Hero Section Style */
+.hero-section {
+  padding: 40px 0;
+  background-color: #014b27;
+}
+
+.hero-img {
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.hero-text p {
+  font-size: 1.0rem;
+  color: white;
+  margin-top: 15px;
+  line-height: 1.3;
+}
+
+p a{ 
+  color: orange
+}
+.hero-text h1 {
+  font-size: 2.9rem;
+  font-weight: bold;
+  color: #e67e22;
+}
+
+.btn:hover {
+  background-color: #05641c;
+}
+
+.btn {
+  background-color: rgb(5, 83, 41);
+  color:white;
+  padding: 5px;
+  border-radius: 10px;
+  font-weight: 500;
+  text-decoration: none;
+}
+#btn {
+  background-color:#f0770d;
+}
+
+/* About page CSS */
+
+#about-hero {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+              url('/img/abthero.jpeg') center/cover no-repeat;
+  padding: 100px 0;
+  color:white;
+  padding: 100px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: .5rem;
+}
+
+.hero p {
+  font-size: 1.25rem;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.alt-section:nth-child(even) {
+  background: rgb(253, 243, 224);
+}
+
+.alt-section .content {
+  max-width: 600px;
+}
+
+.alt-section img {
+  width: 90%;
+  border-radius: 10px;
+}
+
+.alt-section .row {
+  align-items: center;
+}
+
+#vision-section {
+  background-color:rgb(187, 238, 177) ;
+}
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: #e67e22;
+  margin-top: .5rem;
+}
+
+/* Core values */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 30px;
+}
+
+.value-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform .3s;
+}
+
+.value-card:hover {
+  transform: translateY(-5px);
+}
+
+.value-card i {
+  font-size: 2rem;
+  color: #e67e22;
+  margin-bottom: 15px;
+}
+
+.value-card h5 {
+  color: #055217;
+  margin-bottom: .5rem;
+  font-weight: 600;
+}
+
+.value-card p {
+  font-size: .9rem;
+  color: black;
+}
+
+#about-footer,
+#service-footer {
+  text-align: center;
+  padding: 30px 0;
+}
+
+
+/* Footer Styles */
+.custom-footer {
+  background-color:#014b27;
+  color:white;
+}
+.custom-footer a {
+  color:white;
+  text-decoration: none;
+}
+
+.custom-footer a:hover {
+  color: orange;
+}
+
+.custom-footer i {
+  font-size: 16px;
+  color: white;
+}
+.custom-footer i:hover {
+  color: orange;
+}
+
+
+/* How it works */
+#howhead {
+  color: #e67e22;
+}
+.text-orange {
+  color: green;
+}
+.step-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: white;
+  border: 1px solid orange;
+  color: #e67e22;
+  font-weight: bold;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Icon Box spacing */
+.icon-box {
+  min-width: 60px;
+}
+
+
+/* Service page CSS */
+.text-orange {
+  color: #e67e22;
+}
+
+/* Hero Styling */
+#service-hero{
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+              url('/img/about-hero.jpeg') center/cover no-repeat;
+  padding: 100px 0;
+}
+
+/* Service Cards */
+.service-card {
+  border-radius: 10px;
+  background: #fff;
+  transition: transform 0.3s ease;
+}
+
+.service-card h5 {
+  font-weight: bold;
+  color:#055217;
+}
+.service-card p {
+  font-size: .9rem;
+  color: black;
+}
+.service-card:hover {
+  transform: translateY(-5px);
+}

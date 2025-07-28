@@ -1,0 +1,65 @@
+//- extends ../layout
+
+//- block content
+//-   .container-fluid
+//-     .d-flex.justify-content-between.flex-wrap-nowrap.align-items-center.pt-3.pb-2
+//-       h1.h2 Farmer Dashboard 
+//-       .btn-toolbar.mb-2.mb-md-0
+//-         .btn-group.me-2
+//-           button.btn.btn-sm.btn-outline-secondary Export Report
+
+//-     // Flash Messages
+//-     if success
+//-       .alert.alert-success.alert-dismissible.fade.show(role='alert')
+//-         | #{success}
+//-         button.btn-close(type='button', data-bs-dismiss='alert')
+//-     if error
+//-       .alert.alert-danger.alert-dismissible.fade.show(role='alert')
+//-         | #{error}
+//-         button.btn-close(type='button', data-bs-dismiss='alert')
+
+//-     // Summary Cards with blank values
+//-     .row.mb-4
+//-       .col-md-4
+//-         .card.text-white.bg-primary.mb-3
+//-           .card-body
+//-             h5.card-title Total Requests
+//-             p.card-text.fs-4 #{stats.totalRequests || '-'}
+//-       .col-md-4
+//-         .card.text-white.bg-success.mb-3
+//-           .card-body
+//-             h5.card-title Approved Requests
+//-             p.card-text.fs-4 #{stats.approvedRequests || '-'}
+//-       .col-md-4
+//-         .card.text-white.bg-danger.mb-3
+//-           .card-body
+//-             h5.card-title Rejected Requests
+//-             p.card-text.fs-4 #{stats.rejectedRequests || '-'}
+
+//-     // Recent Requests Table
+//-     .card.mb-4
+//-       .card-header.bg-secondary.text-white Recent Chick Requests
+//-       .card-body.p-0
+//-         table.table.table-striped.mb-0
+//-           thead
+//-             tr
+//-               th Request ID
+//-               th Type
+//-               th Category
+//-               th Quantity
+//-               th Status
+//-               th Date
+//-           tbody
+//-             if recentRequests.length
+//-               each request in recentRequests
+//-                 tr
+//-                   td #{request._id}
+//-                   td #{request.type}
+//-                   td #{request.category}
+//-                   td #{request.quantity}
+//-                   td 
+//-                     span.badge(class=request.status === 'approved' ? 'bg-success' : request.status === 'canceled' ? 'bg-danger' : 'bg-warning') #{request.status}
+//-                   td #{request.date.toDateString()}
+//-             else
+//-               tr
+//-                 td(colspan="6").text-center.text-muted No recent requests found.

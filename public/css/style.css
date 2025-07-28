@@ -1,0 +1,139 @@
+body {
+  background-color: rgb(240, 219, 181);
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 15px
+}
+
+.register-section {
+  padding: 60px 0;
+}
+
+.card {
+  border: none;
+  border-radius: 20px;
+}
+
+.card-body {
+  padding: 30px;
+}
+
+.form-glass {
+  background: rgba(107, 231, 155, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 2rem;
+
+}
+
+.login-wrapper {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 20px;
+}
+
+.login-title,
+.signUp-title,
+.title {
+  color: #098f4e;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.register-description,
+.salesrep-description,
+.request-description {
+  text-align: center;
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+  color: black;
+}
+
+.login-welcome {
+  background-color: #024927;
+  text-align: center;
+  padding: 2rem;
+}
+
+p a {
+  color: orange;
+}
+
+.error-message {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.btn {
+  background-color: #01381d;
+  color: white;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.btn:hover {
+  background-color: #05641c;
+}
+
+input::placeholder,
+select {
+  font-size: 0.9rem;
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+  font-size: 0.9rem;
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: green;
+  box-shadow: 0 0 0 0.15rem rgba(4, 63, 18, 0.25);
+
+}
+.form-control::placeholder {
+  color: black;
+}
+
+.form-check-label,
+.form-check a {
+  color: black;
+}
+.form-check:checked{
+  color: rgb(116, 189, 116);
+}
+.readonly-note {
+  font-size: 0.9rem;
+  color: #1e2124;
+  margin-top: 4px;
+  font-style: oblique;
+}
+.small {
+  font-size: 0.9rem;
+}
+
+/* Tabs */
+.nav-tabs .nav-link {
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  margin-right: 5px;
+}
+.nav-tabs .nav-link.active {
+  background-color: #fff;
+  color: #e67e22;
+}
+
+
+
+
+

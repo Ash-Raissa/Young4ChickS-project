@@ -1,0 +1,88 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(
+      content="width=device-width, initial-scale=1.0" 
+      name="viewport"
+      )
+    title About Young4ChickS
+    // Bootstrap & Font Awesome
+    link(
+      rel="stylesheet" 
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      )
+    link(
+      rel="stylesheet" 
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      )
+    link(
+      rel="stylesheet" 
+      href="/css/custom.css"
+      )
+  body
+    // Hero
+    section#about-hero.hero
+      .container
+        h1 About Young4ChickS
+        p Bridging passion and opportunity through poultry farming
+    // Mission
+    section.section.alt-section
+      .container
+        .row
+          .col-md-6.content
+            h2.section-title Our Mission
+            p
+              | To empower young urban dwellers (18-30) with accessible starter chicks, training, and ongoing
+              |   mentorship, creating sustainable income streams and stronger communities.
+          .col-md-6
+            img(
+              alt="Mission Illustration" 
+              src="/img/mission.jpeg"
+              )
+    // Vision
+    section#vision-section.section.alt-section
+      .container
+        .row.flex-md-row-reverse
+          .col-md-6.content
+            h2.section-title Our Vision
+            p
+              | A world where every motivated youth can build a thriving poultry business, fueling economic
+              |   growth, food security, and personal fulfillment in their neighborhoods.
+          .col-md-6
+            img(
+              alt="Vision Illustration" 
+              src="/img/service.jpeg"
+              )
+    // Core Values
+    section.section
+      .container.text-center
+        h2.section-title Core Values
+        .values-grid.mt-4
+          .value-card
+            i.fas.fa-seedling
+            h5 Growth
+            p We cultivate potential nurturing skills, confidence, and sustainable businesses.
+          .value-card
+            i.fas.fa-hands-helping
+            h5 Empowerment
+            p Providing youth with resources and knowledge to take charge of their futures.
+          .value-card
+            i.fas.fa-leaf
+            h5 Sustainability
+            p Advocating responsible farming practices that protect people and planet.
+          .value-card
+            i.fas.fa-lightbulb
+            h5 Innovation
+            p Embracing new ideas, technologies, and approaches to accelerate success.
+          .value-card
+            i.fas.fa-users
+            h5 Community
+            p Building strong networks of youth, mentors, and partners for collective impact.
+    // Footer
+    footer#about-footer.custom-footer
+      p
+        | © 2025
+        a(href="index") Young4ChickS
+        | . All rights reserved.
+    script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js")

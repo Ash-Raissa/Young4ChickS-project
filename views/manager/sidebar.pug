@@ -1,0 +1,80 @@
+if true
+  nav#sidebarMenu.col-md-3.col-lg.d-md-block.sidebar.collapse
+    .position-sticky.pt-3
+      ul.nav.flex-column
+        li.nav-item
+          a.nav-link.active(href='/manager/dashboard')
+            i.fa-thin.fa-gauge.me-2
+            | Dashboard
+        li.nav-item
+          a.nav-link(href='/manager/stock')
+            i.fas.fa-egg.me-2
+            | Stock
+        li.nav-item
+          a.nav-link(href='/manager/requests')
+            i.fas.fa-list.me-2
+            | Requests
+        li.nav-item
+          a.nav-link(href='/manager/farmers')
+            i.fas.fa-users.me-2
+            | Farmers
+        li.nav-item
+          a.nav-link(href='/manager/revenue')
+            i.fas.fa-chart-line.me-2
+            | Revenue
+        li.nav-item
+          a.nav-link(href='/logout')
+            i.fas.fa-sign-out-alt
+            | Sign out
+
+//- // For Sales Rep
+//- if currentUser && (currentUser.role === 'salesRep')
+//-   nav#sidebarMenu.col-md-3.col-lg.d-md-block.sidebar.collapse
+//-     .position-sticky.pt-3
+//-       ul.nav.flex-column
+//-         li.nav-item
+//-           a.nav-link.active(href='/salesRep/dashboard')
+//-             i.fa-thin.fa-gauge.me-2
+//-             | Dashboard
+//-         li.nav-item
+//-           a.nav-link(href='/salesRep/requests')
+//-             i.fas.fa-list.me-2
+//-             | Chick Requests
+//-         li.nav-item
+//-           a.nav-link(href='/manager/requests')
+//-             i.fas.fa-truck.me-2
+//-             | Dispatch
+//-   .sidebar-footer
+//-     button.logout-btn(onclick="window.location.href='/logout'")
+//-       i.fas.fa-sign-out-alt
+//-       | Logout
+
+//- // For Farmers
+//- if currentUser && (currentUser.role === 'farmer')
+//-   nav#sidebarMenu.col-md-3.col-lg.d-md-block.sidebar.collapse
+//-     .position-sticky.pt-3
+//-       ul.nav.flex-column
+//-         li.nav-item
+//-           a.nav-link.active(href='/manager/dashboard')
+//-             i.fa-thin.fa-gauge.me-2
+//-             | Dashboard
+//-         li.nav-item
+//-           a.nav-link(href='/manager/stock')
+//-             i.fas.fa-egg.me-2
+//-             | Stock
+//-         li.nav-item
+//-           a.nav-link(href='/manager/requests')
+//-             i.fas.fa-list.me-2
+//-             | Requests
+//-         li.nav-item
+//-           a.nav-link(href='/manager/farmers')
+//-             i.fas.fa-users.me-2
+//-             | Farmers
+//-         li.nav-item
+//-           a.nav-link(href='/manager/revenue')
+//-             i.fas.fa-chart-line.me-2
+//-             | Revenue
+//-   .sidebar-footer
+//-     button.logout-btn(onclick="window.location.href='/logout'")
+//-       i.fas.fa-sign-out-alt
+//-       | Logout

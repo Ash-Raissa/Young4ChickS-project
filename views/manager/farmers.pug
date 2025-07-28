@@ -1,0 +1,37 @@
+extends ./layout
+
+block content
+  .container-fluid
+    h1.text-primary.mb-4 Registered Farmers
+
+    table.table.table-bordered.table-hover
+      thead.bg-primary.text-white
+        tr
+          th First Name
+          th Last Name
+          th Gender
+          th Email
+          th Phone Number
+          th Age
+          th National ID Number
+          th Recommender's Name
+          th Recommender's NIN
+          th Location
+          th Registration Date
+        tbody
+            if farmers.length 
+                each farmer in farmers
+                    tr
+                        td= #{farmer. firstName}
+                        td= #{farmer. lastName}
+                        td= #{farmer. gender}
+                        td= #{farmer. email}
+                        td= #{farmer. phone}
+                        td= #{farmer. age}
+                        td= #{farmer. nin}
+                        td= #{farmer. recommenderName}
+                        td= #{farmer. recommenderNin}
+                        td= #{farmer. address}
+                        td= #{farmer.registrationDate}
+                        
+                        

@@ -1,0 +1,118 @@
+/* Dashboard Grid Layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 20px;
+}
+
+/* Stats Card */
+.stats-card {
+  background-color: #f8f9fa;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+.stats-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Table Styling */
+.table th, .table td {
+  vertical-align: middle;
+}
+
+.card.shadow {
+  border: none;
+  box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.05);
+}
+
+/* Badge Styles */
+.badge {
+  font-size: 0.85rem;
+  padding: 0.4em 0.7em;
+  border-radius: 0.5em;
+}
+
+.badge-pending {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.badge-approved {
+  background-color: #198754;
+  color: #fff;
+}
+
+.badge-dispatched {
+  background-color: #0dcaf0;
+  color: #fff;
+}
+
+.badge-canceled {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+/* Revenue Cards */
+.card.bg-light {
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.card-text.display-4 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* Headers */
+.card-header {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 1rem;
+}
+/* Sidebar Styles */
+#sidebarMenu {
+  height: 100vh;
+  width: 220px;
+  background: rgb(31, 119, 31);
+  color: white;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.sidebar {
+  padding-top: 20px;
+}
+
+.nav.flex-column {
+  width: 100%;
+}
+
+.nav-item {
+  margin-bottom: 5px;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.8);
+  padding: 10px 15px; /* Reduced padding */
+  border-radius: 4px;
+  margin: 0 8px; /* Reduced margin */
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem; /* Slightly smaller font */
+}
+
+.nav-link i {
+  width: 20px; /* Reduced icon width */
+  text-align: center;
+  margin-right: 8px; /* Reduced margin */
+  font-size: 1rem; /* Slightly smaller icons */
+}
