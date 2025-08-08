@@ -2,12 +2,10 @@ extends layout
 
 block content
   .container-fluid
-    .d-flex.justify-content-between.flex-wrap.flex-md-nowrap.align-items-center.pt-3.pb-2
-      h1.h2 Manager Dashboard
-      .btn-toolbar.mb-2.mb-md-0
-        .btn-group.me-2
-          button.btn.btn-sm.btn-outline-secondary Export Report
-
+    h3.mb-4 #{currentUser.firstName} #{currentUser.lastName}'s Dashboard 
+    
+    p.text-secondary Your control center for managing requests, stock, and poultry operations.
+  
     .dashboard-grid
       .stats-card
         .card-body
@@ -29,7 +27,7 @@ block content
     .row.mt-4
       .col-md-6
         .card.shadow
-          .card-header.bg-primary.text-white
+          .card-header.text-white
             h5.card-title Recent Chick Requests
           .card-body
             if recentRequests.length > 0
@@ -39,59 +37,63 @@ block content
                     tr
                       th Farmer
                       th Type
+                      th Category
                       th Quantity
                       th Date
                       th Status
                   tbody
                     each request in recentRequests
                       tr
-                        td= request.user && request.user.name ? request.user.name : 'N/A'
-                        td= request.category
+                        td= request.user ? request.user.firstName : 'Unknown'
+                        td= request.chickType
+                        td= request.chickCategory
                         td= request.quantity
-                        td= request.dateRequested.toLocaleDateString()
+                        td= moment(request.dateRequested).format('DD-MM-YYYY')
                         td
-                          if request.status === 'pending'
-                            span.badge.bg-warning.text-dark Pending
-                          else if request.status === 'approved'
-                            span.badge.bg-success Approved
-                          else if request.status === 'dispatched'
-                            span.badge.bg-info.text-white Dispatched
-                          else if request.status === 'canceled'
-                            span.badge.bg-danger Canceled
+                          span.badge(class={
+                            'bg-warning text-dark': request.status === 'pending',
+                            'bg-success': request.status === 'approved',
+                            'bg-info text-white': request.status === 'dispatched',
+                            'bg-danger': request.status === 'canceled'
+                          })= request.status
             else
               .alert.alert-info No recent Chick requests found.
       .col-md-6
-        .card.shadow 
-          .card-header.bg-primary.text-white 
-            h5.card-title Recent Feed Requests 
-          .card-body 
+        .card.shadow
+          .card-header.text-white
+            h5.card-title Recent Feed Requests
+          .card-body
             if feedOrders.length > 0
-              .table-responsive 
-                table.table.table-hover 
-                  thead 
+              .table-responsive
+                table.table.table-hover
+                  thead
                     tr
                       th Farmer
-                      th Type
-                      th Number of Bags
-                      th Amount Paid
-                      th Amount Due
-                      th Date Requested
-                  tbody 
-                    each request in feedOrders
+                      th Feed Type
+                      th Quantity
+                      th Status
+                      th Date
+                  tbody
+                    each order in feedOrders
                       tr
-                        td= request.user && request.user.name ? request.user.name : 'N/A'
-                        td= request.type
-                        td= request.bags
-                        td= request.amountPaid.toLocaleString()
-                        td= request.amountdue.toLocaleString()
-                        td= request.dateRequested.toLocaleDateString()
+                        td= order.user ? order.user.firstName : 'Unknown'
+                        td= order.feedType
+                        td= order.quantity
+                        td
+                          span.badge(class={
+                            'bg-warning text-dark': order.status === 'pending',
+                            'bg-success': order.status === 'approved',
+                            'bg-info text-white': order.status === 'dispatched',
+                            'bg-danger': order.status === 'canceled'
+                          })= order.status
+                        td= moment(order.dateRequested).format('DD-MM-YYYY')
             else
-              .alert.alert-info No recent feed stock requests found.
+              .alert.alert-info No feed orders found
 
     .row.mt-4
       .col-md-6
         .card.shadow
-          .card-header.bg-primary.text-white
+          .card-header.text-white
             h5.card-title Chick Stock Overview
           .card-body
             if stock.length > 0
@@ -106,56 +108,58 @@ block content
                   tbody
                     each item in stock
                       tr
-                        td= item.category
-                        td= item.type
+                        td= item.chickCategory
+                        td= item.chickType
                         td= item.quantity
                         td= item.ageInDays
             else
               .alert.alert-info No Chick stock information found.
       .col-md-6
-        .card.shadow 
-          .card-header.bg-primary.text-white 
+        .card.shadow
+          .card-header.text-white
             h5.card-title Feed Stock Overview
-          .card-body 
+          .card-body
             if feedStock.length > 0
-              .table-responsive 
-                table.table.table-hover 
-                  thead 
+              .table-responsive
+                table.table.table-hover
+                  thead
                     tr
                       th Type
-                      th Number of Bags
-                  tbody 
+                      th Quantity (bags)
+                      th Stock Date
+                  tbody
                     each item in feedStock
                       tr
-                        td= item.Type
-                        td= item.bags
+                        td= item.feedType
+                        td= item.quantity
+                        td= moment(item.stockDate).format('DD-MM-YYYY')
             else
-              .alert.alert-info No recent feed stock information found.           
+              .alert.alert-info No recent feed stock information found.
 
     .row.mt-4
       .col-md-12
         .card.shadow
-          .card-header.bg-primary.text-white
+          .card-header.text-white
             h5.card-title Revenue Summary
           .card-body
-            .row 
-              .col-md-3 
-                .card.bg-light 
+            .row
+              .col-md-3
+                .card.bg-light
                   .card-body.text-center
-                    h5.card-title Total Revenue 
+                    h5.card-title Total Revenue
                     p.card-text.display-4= totalRevenue.toLocaleString()
-              .col-md-3 
-                .card.bg-light 
-                  .card-body.text-center 
-                    h5.card-title Feed Sales 
-                    //- p.card-text.display-4= feedSales.toLocaleString()
-              .col-md-3 
-                .card.bg-light 
-                  .card-body.text-center 
-                    h5.card-title Chick Sales 
-                    //- p.card-text.display-4= chickSales.totalchickSales.toLocaleString()
-              .col-md-3 
-                .card.bg-light 
-                  .card-body.text-center 
-                    h5.card-title Outstanding 
-                    //- p.card-text.display-4= totalAmountDue.toLocaleString()
+              .col-md-3
+                .card.bg-light
+                  .card-body.text-center
+                    h5.card-title Feed Sales
+                     p.card-text.display-4= feedSales.toLocaleString()
+              .col-md-3
+                .card.bg-light
+                  .card-body.text-center
+                    h5.card-title Chick Sales
+                     p.card-text.display-4= chickSales.totalChickSales.toLocaleString()
+              .col-md-3
+                .card.bg-light
+                  .card-body.text-center
+                    h5.card-title Outstanding
+                     p.card-text.display-4= totalAmountDue.toLocaleString()

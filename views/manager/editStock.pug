@@ -1,0 +1,49 @@
+extends ./layout
+
+block content
+  .container.mt-5
+    .form-glass.p-4.rounded.shadow
+      h2.text-center.mb-4 Edit Chick Stock
+
+      form(method="POST", action='/stock/' + stock._id)
+        .form-group
+          label(for='chickType') Type:
+          select#chickType.form-control(name='type')
+            option(value='') Select Type
+            option(value='broiler', selected=stock.type === 'broiler') Broiler
+            option(value='layer', selected=stock.type === 'layer') Layer
+
+        .form-group
+          label(for='chickCategory') Category:
+          select#chickCategory.form-control(name='category')
+            option(value='') Select Category
+            option(value='exotic', selected=stock.category === 'exotic') Exotic
+            option(value='local', selected=stock.category === 'local') Local
+
+        .form-group
+          label(for='chickQuantity') Quantity:
+          input#chickQuantity.form-control(
+            type='number',
+            name='quantity',
+            min='1',
+            value=stock.quantity
+          )
+
+        .form-group
+          label(for='arrivalDate') Arrival Date:
+          input#arrivalDate.form-control(
+            type='date',
+            name='arrivalDate',
+            value=stock.arrivalDate ? moment(stock.arrivalDate).format('YYYY-MM-DD') : ''
+          )
+
+        .form-group
+          label(for='chickAge') Age (Days):
+          input#chickAge.form-control(
+            type='number',
+            name='ageInDays',
+            min='0',
+            value=stock.ageInDays
+          )
+
+        button#submitBtn.btn.btn-success.btn-block.mt-3(type="submit") Update

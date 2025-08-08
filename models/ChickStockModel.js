@@ -1,13 +1,14 @@
 const mongoose = require("mongoose");
 
 const chickStockSchema = new mongoose.Schema({
-    
-    category: {
+    chickType: {
         type: String,
+        enum: ['broiler', 'layer'],
         required: true
     },
-    type: {
+    chickCategory: {
         type: String,
+        enum: ['exotic', 'local'],
         required: true
     },
     quantity: {
@@ -17,8 +18,7 @@ const chickStockSchema = new mongoose.Schema({
     },
     arrivalDate: {
         type: Date,
-        required: true,
-        default: Date.now
+        required: true
     },
     ageInDays: {
         type: Number,

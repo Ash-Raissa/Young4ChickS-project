@@ -1,37 +1,38 @@
 const express = require('express');
 const router = express.Router();
-// const {ensureAuthenticated,ensureManager} = require('../middleware/authmiddleware');
+const { ensureAuthenticated, ensureManager } = require('../middleWare/authmiddleware');
 const ChicksStock = require('../models/ChickStockModel');
-const Order = require('../models/ChicksModel');
+const chickRequest = require('../models/RequestsModel');
 const User = require('../models/User');
-const FeedOrder = require('../models/FeedOrder');
-const FeedsStock = require('../models/feedStockModel');
+const FeedOrder = require('../models/feedOrder');
+const FeedStock = require('../models/feedStockModel');
+const Notification = require('../models/notification');
 
-
-//Manager Dashbooard ensureAuthenticated, ensureManager,
 
 // Manager Dashboard Route
-router.get('/manager/dashboard', async (req, res) => {
+router.get('/manager/dashboard', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
+        const success = req.flash('success');
         // Fetch all dashboard data
-        const pendingOrders = await Order.countDocuments({ status: 'pending' });
-        const approvedOrders = await Order.countDocuments({ status: 'approved' });
-        const dispatchedOrders = await Order.countDocuments({ status: 'dispatched' });
-        const canceledOrders = await Order.countDocuments({ status: 'canceled' });
-        const totalFarmers = await User.countDocuments({ role: 'customer' });
+        const pendingOrders = await chickRequest.countDocuments({ status: 'pending' });
+        const approvedOrders = await chickRequest.countDocuments({ status: 'approved' });
+        const dispatchedOrders = await chickRequest.countDocuments({ status: 'dispatched' });
+        const canceledOrders = await chickRequest.countDocuments({ status: 'canceled' });
+
+        const totalFarmers = await User.countDocuments({ role: 'farmer' });
 
         const stock = await ChicksStock.find();
-        const feedStock = await FeedsStock.find();
-        const feedOrders = await FeedOrder.find().sort({ date: -1 }).limit(5).populate('user', 'name');
-        const recentRequests = await Order.find().sort({ dateRequest: -1 })
+        const feedStock = await FeedStock.find();
+        const feedOrders = await FeedOrder.find().sort({ dateRequested: -1 }).limit(10).populate('user', 'firstName')
+        const recentRequests = await chickRequest.find().sort({ dateRequest: -1 })
             .limit(5)
-            .populate('user', 'name');
+            .populate('user', 'firstName')
 
-        const chickSales = await Order.aggregate([
+        const chickSales = await chickRequest.aggregate([
             { $match: { status: { $in: ['dispatched', 'approved'] } } },
             {
                 $group: {
-                    _id: null, 
+                    _id: null,
                     totalQuantity: { $sum: '$quantity' },
                     totalChickSales: { $sum: { $multiply: ['$quantity', 1650] } }
                 }
@@ -39,13 +40,12 @@ router.get('/manager/dashboard', async (req, res) => {
         ]);
 
         const feedSales = feedOrders.reduce((total, order) => total + order.amountPaid, 0);
-        const totalAmountDue = feedOrders.reduce((total, order) => total + order.amountDue, 0);
+        const totalAmountDue = feedOrders.reduce((total, order) => total + order.unitPrice, 0);
         const totalRevenue = feedSales + (chickSales.length > 0 ? chickSales[0].totalChickSales : 0);
 
         res.render('manager/dashboard', {
             title: 'Manager Dashboard',
-            user: req.user,
-            currentPath: req.path,
+            currentUser: req.user,
             pendingOrders,
             approvedOrders,
             dispatchedOrders,
@@ -57,7 +57,9 @@ router.get('/manager/dashboard', async (req, res) => {
             feedOrders,
             totalRevenue,
             totalAmountDue,
-            chickSales: chickSales[0] || { totalQuantity: 0, totalChickSales: 0 }
+            feedSales,
+            chickSales: chickSales[0] || { totalQuantity: 0, totalChickSales: 0 },
+            success
         });
 
     } catch (error) {
@@ -68,59 +70,80 @@ router.get('/manager/dashboard', async (req, res) => {
 });
 
 
-
-//View chick requests ensureAuthenticated, ensureManager,
-router.get('/requests', async (req, res)=> {
+//View chick requests (in the request page)
+router.get('/manager/requests', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
-        const requests = await Order.find().populate('user');
-        const approvedRequests = await Order.find({ status: 'approved' }).populate('user');
-        const dispatchedRequests = await Order.find({ status: 'dispatched' }).populate('user');
-        const canceledRequests = await Order.find({ status: 'canceled' }).populate('user');
-        const pendingRequests = await Order.find({ status: 'pending' }).populate('user');
 
-        requests.length > 0 ? requests : 0,
-        approvedRequests.length > 0 ? approvedRequests : 0,
-        dispatchedRequests.length > 0 ? dispatchedRequests : 0,
-        canceledRequests.length > 0 ? canceledRequests : 0,
-        pendingRequests.length > 0 ? pendingRequests : 0
+        const pendingRequests = await chickRequest.find({ status: 'pending' }).populate('user');
+        const approvedRequests = await chickRequest.find({ status: 'approved' }).populate('user');
+        const dispatchedRequests = await chickRequest.find({ status: 'dispatched' }).populate('user');
+        const canceledRequests = await chickRequest.find({ status: 'canceled' }).populate('user');
 
-        res.render('/manager/requests', {requests, approvedRequests, dispatchedRequests, canceledRequests, pendingRequests});
+        res.render('manager/requests', {
+            approvedRequests, dispatchedRequests, canceledRequests, pendingRequests
+        });
+
     } catch (error) {
-        console.error(err.message);
+        console.error(error.message);
         req.flash('error', 'Failed to load requests');
         res.redirect('/manager/requests');
     }
 });
 
 
-//Get list of farmers in the database
-// View all farmers
-router.get('/manager/farmers', async (req, res) => {
-  try {
-    const farmers = await User.find({ role: 'farmer' }).sort({$natural:-1});
-    res.render('manager/farmers', { farmers });
-  } catch (err) {
-    console.error(err);
-    res.status(400).send('Unable to find farmers');
-  }
+//Get list of farmers in the database(farmers page)
+router.get('/farmerList', async (req, res) => {
+    try {
+        const farmers = await User.find({ role: 'farmer' }).sort({ $natural: -1 });
+        console.log(farmers[0]);
+        res.render('manager/farmers', { farmers });
+    } catch (err) {
+        console.error(err);
+        res.status(400).send('Unable to find farmers');
+    }
 });
 
 
+// Updating users(farmers)
+router.get('/updatefarmer/:id', ensureAuthenticated, ensureManager, async (req, res) => {
+    try {
+        const updateFarmer = await User.findOne({ _id: req.params.id })
+        res.render('manager/update-farmer', { farmer: updateFarmer });
+    } catch (err) {
+        console.error(err);
+        res.status(400).send('Unable to update farmer');
+    }
+});
+
+router.post('/updatefarmer', ensureAuthenticated, ensureManager, async (req, res) => {
+    try {
+        await User.findByIdAndUpdate({ _id: req.query.id }, req.body);
+        res.redirect('/farmerList');
+    } catch (error) {
+        res.status(400).send('Update failed');
+        console.log(error.message);
+    }
+});
+
+
+//Deleting Users (farmers)
+router.post('/deletefarmer', ensureAuthenticated, ensureManager, async (req, res) => {
+    try {
+        await User.deleteOne({ _id: req.body.id })
+        res.redirect('/farmerList')
+    } catch (error) {
+        res.status(400).send('Unable to delete farmer');
+    }
+})
 
 
 
-
-
-
-
-
-//Add new Stock ensureAuthenticated, ensureManager,
-
+//Add New Chick Stock 
 router.get('/manager/add-stock', (req, res) => {
     res.render('manager/stock');
 });
 
-router.post('/manager/add-stock', async (req, res) => {
+router.post('/manager/add-stock', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
         const newStock = new ChicksStock(req.body);
         await newStock.save();
@@ -135,18 +158,14 @@ router.post('/manager/add-stock', async (req, res) => {
 
 
 
-
-
-
 //Add feed stock
-
 router.get('/manager/add-feed', (req, res) => {
     res.render('manager/stock');
 });
 
-router.post('/manager/add-feed', async (req, res) => {
+router.post('/manager/add-feed', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
-        const newFeedStock = new FeedsStock(req.body);
+        const newFeedStock = new FeedStock(req.body);
         await newFeedStock.save();
         req.flash('success', 'Feed stock added successfully');
         res.redirect('/manager/stock');
@@ -158,25 +177,85 @@ router.post('/manager/add-feed', async (req, res) => {
 });
 
 
-
-//Get Stock List ensureAuthenticated, ensureManager
-router.get('/manager/stock', async (req, res) => {
+//View both StockLists (in the stock page)
+router.get('/manager/stock', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
         const chickStock = await ChicksStock.find();
-        const feedStock = await FeedsStock.find();
-        res.render('manager/stock', { chickStock, feedStock });
+        const feedStock = await FeedStock.find();
+
+        // Total chick stock
+        const totalChickStock = await ChicksStock.aggregate([
+            { $group: { _id: null, total: { $sum: "$quantity" } } }
+        ]);
+        const totalChickCount = totalChickStock.length > 0 ? totalChickStock[0].total : 0;
+
+        // Total feed stock
+        const totalFeedStock = await FeedStock.aggregate([
+            { $group: { _id: null, total: { $sum: "$quantity" } } }
+        ]);
+        const totalFeedCount = totalFeedStock.length > 0 ? totalFeedStock[0].total : 0;
+
+        res.render('manager/stock', {
+            chickStock,
+            feedStock,
+            totalChickCount,
+            totalFeedCount
+        });
     } catch (error) {
-        console.error(err);
+        console.error(error);
         req.flash('error', 'Server error');
         res.redirect('/manager/stock');
     }
 });
-//Get Feed Stock List ensureAuthenticated, ensureManager
-router.get('/feed-stock', async (req, res) => {
+
+//View and Update Chick Stock
+router.get('/stock/:id', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
-        const feedStock = await FeedsStock.find();
-        feedStock.length > 0 ? feedStock : 0,
-            res.render('manager/stock', { feedStock });
+        const stock = await ChicksStock.findById(req.params.id);
+        res.render('manager/editStock', { stock });
+    } catch (error) {
+        console.error(error);
+        req.flash('error', 'Server error');
+        res.redirect('/manager/stock');
+    }
+});
+
+
+// Edit (Update) chick stock
+router.post('/stock/:id', ensureAuthenticated, ensureManager, async (req, res) => {
+    try {
+        await ChicksStock.findByIdAndUpdate(req.params.id, req.body)
+        req.flash('success', 'Chick stock updated successfully.');
+        res.redirect('/manager/stock');
+    } catch (error) {
+        console.error(error);
+        req.flash('error', 'Failed to update chick stock.');
+        res.redirect('/manager/stock');
+    }
+});
+
+
+// Delete chick stock
+
+router.post('/manager/stock/delete/:id', ensureAuthenticated, ensureManager, async (req, res) => {
+    try {
+        await ChicksStock.findByIdAndDelete(req.params.id);
+        req.flash('success', 'Chick stock deleted successfully');
+        res.redirect('/manager/stock');
+    } catch (error) {
+        console.error(err);
+        req.flash('error', 'Failed to delete chick stock');
+        res.redirect('/manager/stock');
+    }
+});
+
+//
+// Get Feed Stock List
+router.get('/feed-stock', ensureAuthenticated, ensureManager, async (req, res) => {
+    try {
+        const feed = await FeedStock.find();
+        feed.length > 0 ? feed : 0,
+            res.render('manager/editFeed', { feed });
     } catch (error) {
         console.error(err);
         req.flash('error', 'Server error');
@@ -184,101 +263,84 @@ router.get('/feed-stock', async (req, res) => {
     }
 });
 
-//View and Update Chick Stock ensureAuthenticated, ensureManager
-router.get('/stock/:id', async (req, res) => {
-    try {
-        const chickStock = await ChicksStock.findById(req.params.id);
-        res.render('manager/stock', { item: chickStock });
-    } catch (error) {
-        console.error(err);
-        req.flash('error', 'Server error');
-        res.redirect('/manager/stock');
-    }
-});
-
-//Handle Stock Update ensureAuthenticated, ensureManager
-router.post('/manager/stock', async (req, res) => {
-    try {
-        const { id, quantity, ageInDays } = req.body;
-        await ChicksStock.findByIdAndUpdate(id, { quantity, ageInDays });
-        req.flash('success', 'stock Updated successfully');
-        res.redirect('/manager/stock');
-    } catch (error) {
-        console.error(err);
-        req.flash('error', 'Failed to update stock');
-        res.redirect('/manager/stock');
-    }
-});
 
 //View and Update Feed stock ensureAuthenticated, ensureManager
 router.get('/feed-stock/:id', async (req, res) => {
     try {
-        const feedStock = await FeedsStock.findById(req.params.id);
-        res.render('manager/stock', { item: feedStock });
+        const feed = await FeedStock.findById(req.params.id);
+        res.render('manager/editFeed', { feed });
     } catch (error) {
-        console.error(err);
+        console.error(error);
         req.flash('error', 'Server error');
         res.redirect('/manager/stock');
     }
 });
 
-router.post('/feed-stock', async (req, res) => {
+router.post('/feed-stock/:id', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
-        const { id, type, quantity } = req.body;
-        await FeedsStock.findByIdAndUpdate(id, { type, quantity });
-        req.flash('success', 'Feed stock Updated successfully');
+        const { type, quantity, stockDate } = req.body;
+        await FeedStock.findByIdAndUpdate(req.params.id, {
+            type,
+            quantity,
+            stockDate
+        });
+        req.flash('success', 'Feed stock updated successfully');
         res.redirect('/manager/stock');
     } catch (error) {
-        console.error(err);
+        console.error(error);
         req.flash('error', 'Failed to update feed stock');
         res.redirect('/manager/stock');
     }
 });
 
-
-//Delete feed Stock ensureAuthenticated, ensureManager,
-
-router.post('/feed-stock/delete/:id', async (req, res)=> {
+//Delete feed Stock,
+router.post('/manager/feed-stock/delete/:id', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
-        await FeedsStock.findByIdAndDelete(req.params.id);
+        await FeedStock.findByIdAndDelete(req.params.id);
         req.flash('success', 'Feed stock deleted successfully');
         res.redirect('/manager/stock');
     } catch (error) {
-        console.error(err);
+        console.error(error);
         req.flash('error', 'Failed to delete feed stock');
         res.redirect('/manager/stock');
     }
 });
 
-// Approve Request ensureAuthenticated, ensureManager,
-router.post('/requests/approve/:id', async (req, res) => {
-    try {
-        const order = await Order.findById(req.params.id).populate('user');
 
-        if (!order) {
+// Approve Chick Requests
+router.post('/requests/approve/:id', ensureAuthenticated, ensureManager, async (req, res) => {
+    try {
+        const request = await chickRequest.findById(req.params.id).populate('user');
+
+        if (!request) {
             req.flash('error', 'Order not found');
             return res.redirect('/manager/requests');
         }
 
-        // Check stock
         const stock = await ChicksStock.findOne({
-            category: order.category,
-            type: order.type
+            chickCategory: request.chickCategory,
+            chickType: request.chickType
         });
 
-        if (!stock || stock.quantity < order.quantity) {
+        if (!stock || stock.quantity < request.quantity) {
             req.flash('error', 'Insufficient stock');
             return res.redirect('/manager/requests');
         }
 
-// Update stock
-        stock.quantity = order.quantity;
+        stock.quantity -= request.quantity;
         await stock.save();
 
-        // Update order status
-        order.status = 'approved';
-        order.approvedDate = new Date();
-        await order.save();
+        request.status = 'approved';
+        request.approvedDate = new Date();
+        await request.save();
+
+        // Notify farmer
+        await Notification.create({
+            user: request.user._id,
+            message: `Your chick request for ${request.quantity} ${request.chickType} has been approved.`,
+            type: 'success',
+            forRole: 'farmer'
+        });
 
         req.flash('success', 'Request approved successfully');
         res.redirect('/manager/requests');
@@ -290,21 +352,59 @@ router.post('/requests/approve/:id', async (req, res) => {
     }
 });
 
-// Reject Request ensureAuthenticated, ensureManager,
-router.post('/requests/reject/:id', async (req, res) => {
-    try {
-        const order = await Order.findById(req.params.id);
 
-        if (!order) {
+router.post('/requests/dispatch/:id', ensureAuthenticated, ensureManager, async (req, res) => {
+    try {
+        const requestId = req.params.id;
+
+        const request = await chickRequest.findById(requestId).populate('user');  // <-- populate user here
+        if (!request) {
+            req.flash('error', 'Request not found');
+            return res.redirect('/manager/requests');
+        }
+
+        if (request.status !== 'approved') {
+            req.flash('error', 'Only approved requests can be dispatched');
+            return res.redirect('/manager/requests');
+        }
+
+        request.status = 'dispatched';
+        request.dispatchedDate = new Date();
+
+        await request.save();
+
+        req.flash('success', 'Chick request dispatched and farmer notified.');
+        res.redirect('/manager/requests');
+    } catch (err) {
+        console.error(err);
+        req.flash('error', 'Error dispatching request');
+        res.redirect('/manager/requests');
+    }
+});
+
+
+// Reject Chick Request 
+router.post('/requests/reject/:id', ensureAuthenticated, ensureManager, async (req, res) => {
+    try {
+        const request = await chickRequest.findById(req.params.id).populate('user');
+
+        if (!request) {
             req.flash('error', 'Order not found');
             return res.redirect('/manager/requests');
         }
 
-        order.status = 'canceled';
-        order.canceledDate = new Date();
-        order.rejectionReason = req.body.rejectionReason || '';
+        request.status = 'canceled';
+        request.canceledDate = new Date();
+        request.rejectionReason = req.body.rejectionReason || '';
+        await request.save();
 
-        await order.save();
+        //Notify farmer
+        await Notification.create({
+            user: request.user._id,
+            message: `Your chick request for ${request.quantity} ${request.chickType} was rejected.`,
+            type: 'error',
+            forRole: 'farmer'
+        });
 
         req.flash('success', 'Request rejected successfully');
         res.redirect('/manager/requests');
@@ -315,5 +415,176 @@ router.post('/requests/reject/:id', async (req, res) => {
         res.redirect('/manager/requests');
     }
 });
+
+
+
+// view feed orders
+router.get('/manager/feed-requests', ensureAuthenticated, ensureManager, async (req, res) => {
+    try {
+        const pendingFeedRequests = await FeedOrder.find({ status: 'pending' }).populate('user', 'firstName lastName');
+        const approvedFeedRequests = await FeedOrder.find({ status: 'approved' }).populate('user', 'firstName lastName');
+        const dispatchedFeedRequests = await FeedOrder.find({ status: 'dispatched' }).populate('user', 'firstName lastName');
+        const canceledFeedRequests = await FeedOrder.find({ status: 'canceled' }).populate('user', 'firstName lastName');
+
+        res.render('manager/feed-requests', {
+            pendingFeedRequests,
+            approvedFeedRequests,
+            dispatchedFeedRequests,
+            canceledFeedRequests,
+            user: req.user
+        });
+
+    } catch (error) {
+        console.error(error.message);
+        req.flash('error', 'Failed to load requests');
+        res.redirect('/manager/feed-requests');
+    }
+});
+
+
+// Approve feed orders
+
+router.post('/feed-requests/approve/:id', ensureAuthenticated, ensureManager, async (req, res) => {
+    try {
+        const feedOrder = await FeedOrder.findById(req.params.id).populate('user', 'firstName lastName');
+
+        if (!feedOrder) {
+            req.flash('error', 'Order not found');
+            return res.redirect('/manager/feed-requests');
+        }
+
+        const feedStock = await FeedStock.findOne({
+            feedType: feedOrder.feedType
+        });
+
+        if (!feedStock || feedStock.quantity < feedOrder.quantity) {
+            req.flash('error', 'Insufficient stock');
+            return res.redirect('/manager/feed-requests');
+        }
+
+        feedStock.quantity -= feedOrder.quantity;
+        await feedStock.save();
+
+        feedOrder.status = 'approved';
+        feedOrder.approvedDate = new Date();
+        await feedOrder.save();
+
+        // Notify farmer
+        await Notification.create({
+            user: feedOrder.user._id,
+            message: `Your feed request for ${feedOrder.quantity} bags of ${feedOrder.feedType} has been approved.`,
+            type: 'success',
+            forRole: 'farmer'
+        });
+
+        req.flash('success', 'Feed request approved successfully');
+        res.redirect('/manager/feed-requests');
+
+    } catch (error) {
+        console.error(error.message);
+        req.flash('error', 'Failed to approve feed request');
+        res.redirect('/manager/feed-requests');
+    }
+});
+
+// Dispatch feed Orders
+router.post('/feed-requests/dispatch/:id', ensureAuthenticated, ensureManager, async (req, res) => {
+    try {
+        const feedOrder = await FeedOrder.findById(req.params.id);
+        if (!feedOrder || feedOrder.status !== 'approved') {
+            req.flash('error', 'Invalid or already dispatched request.');
+            return res.redirect('/manager/feed-requests');
+        }
+
+        feedOrder.status = 'dispatched';
+        feedOrder.dispatchedDate = new Date();
+        await feedOrder.save();
+
+        req.flash('success', 'Feed request dispatched and farmer notified.');
+        res.redirect('/manager/feed-requests');
+    } catch (err) {
+        console.error(err);
+        req.flash('error', 'Something went wrong during dispatch.');
+        res.redirect('/manager/feed-requests');
+    }
+});
+
+
+// Reject feed Orders
+router.post('/feed-requests/reject/:id', ensureAuthenticated, ensureManager, async (req, res) => {
+    try {
+        const feedOrder = await FeedOrder.findById(req.params.id).populate('user');
+
+        if (!feedOrder) {
+            req.flash('error', 'Order not found');
+            return res.redirect('/manager/feed-requests');
+        }
+
+        feedOrder.status = 'canceled';
+        feedOrder.canceledDate = new Date();
+        feedOrder.rejectionReason = req.body.rejectionReason || '';
+        await feedOrder.save();
+
+        //  Notify farmer
+        await Notification.create({
+            user: feedOrder.user._id,
+            message: `Your feed request for ${feedOrder.quantity} bags of ${feedOrder.feedType} was rejected.`,
+            type: 'error',
+            forRole: 'farmer'
+        });
+
+        req.flash('success', 'Request rejected successfully');
+        res.redirect('/manager/feed-requests');
+
+    } catch (error) {
+        console.error(error.message);
+        req.flash('error', 'Failed to reject request');
+        res.redirect('/manager/feed-requests');
+    }
+});
+
+
+//Revenue
+router.get('/manager/revenue', ensureAuthenticated, ensureManager, async (req, res) => {
+    try {
+        // Chick sales: approved or dispatched
+        const chickSales = await chickRequest.find({
+            status: { $in: ['approved', 'dispatched'] }
+        }).populate('user');
+
+        const totalChickRevenue = chickSales.reduce((sum, req) => {
+            return sum + (req.totalPrice || (req.quantity * req.unitPrice));
+        }, 0);
+
+        // Feed sales: approved or dispatched
+        const feedSales = await FeedOrder.find({
+            status: { $in: ['approved', 'dispatched'] }
+        }).populate('user');
+
+        const totalFeedRevenue = feedSales.reduce((sum, order) => {
+            return sum + (order.amountPaid || (order.quantity * (order.unitPrice || 0)));
+        }, 0);
+
+        //  Total revenue = chick + feed
+        const totalRevenue = totalChickRevenue + totalFeedRevenue;
+
+        //  Render page with both tables
+        res.render('manager/revenue', {
+            chickSales: chickSales || [],
+            feedSales: feedSales || [],
+            totalChickRevenue,
+            totalFeedRevenue,
+            totalRevenue
+        });
+
+    } catch (err) {
+        console.error('Revenue Error:', err);
+        req.flash('error', 'Unable to load revenue report.');
+        res.redirect('/manager/dashboard');
+    }
+});
+
+
+
 
 module.exports = router;

@@ -2,7 +2,8 @@ const express = require('express');
 const router = express.Router();
 const passport = require('passport');
 
-const User = require('../models/User')
+const User = require('../models/User');
+const { ensureAuthenticated } = require('../middleWare/authmiddleware');
 
 // SignUp route
 
@@ -35,32 +36,39 @@ router.get('/login', (req, res) => {
     res.render('login');
 });
 
-router.post('/login', passport.authenticate('local', { failureRedirect: '/login' }),
-    (req, res) => {
-        req.session.user = req.user;
-        if (req.user.role == 'farmer') {
-            res.redirect('/farmerDashboard')
-        } else if(req.user.role == 'salesRep'){
-            res.redirect('/salesrepDashboard')
-        }else if(req.user.role == 'manager'){
-            res.redirect('/manager/dashboard')
-        }else{
-            res.send('You do not have a role in the system')
-        }
+router.post('/login', passport.authenticate('local', {
+    failureRedirect: '/login',
+    failureFlash: true // this is good for error messages
+}), (req, res) => {
+    req.session.user = req.user;
+
+    req.flash('success', `Hello ${req.user.firstName} ${req.user.lastName}, welcome to your dashboard!`);
+
+    if (req.user.role == 'farmer') {
+        res.redirect('/farmer/dashboard');
+    } else if (req.user.role == 'salesRep') {
+        res.redirect('/salesrepDashboard');
+    } else if (req.user.role == 'manager') {
+        res.redirect('/manager/dashboard');
+    } else {
+        res.send('You do not have a role in the system');
+    }
 });
+
+
 
 //Logout Route
 
-router.get('/logout', (req, res)=> {
-    if(req.session){
-        req.session.destroy((error)=>{
-            if(error){
+router.get('/logout', (req, res) => {
+    if (req.session) {
+        req.session.destroy((error) => {
+            if (error) {
                 return res.status(500).send('error loging out')
             }
             res.redirect('/')
         })
     }
-    
+
 })
 
 

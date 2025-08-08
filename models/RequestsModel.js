@@ -22,12 +22,12 @@ const requestSchema = new mongoose.Schema({
     },
     chickType: {
         type: String,
-        enum: ['Broilers', 'Layers'],
+        enum: ['broiler', 'layer'],
         required: true
     },
     chickCategory: {
         type: String,
-        enum: ['Exotic', 'Local'],
+        enum: ['exotic', 'local'],
         required: true
     },
     unitPrice: {
@@ -40,11 +40,6 @@ const requestSchema = new mongoose.Schema({
     phoneNumber: {
         type: String,
         required: true
-    },
-    email: {
-        type: String,
-        required: true,
-        unique: true
     },
     address: {
         type: String,

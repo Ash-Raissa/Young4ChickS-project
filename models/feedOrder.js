@@ -1,40 +1,40 @@
-const mongoose = require('mongoose');
+const mongoose = require('mongoose')
 
 const feedOrderSchema = new mongoose.Schema({
-  user: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
-    required: true
-  },
-  type: {
+  user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  feedType: { 
     type: String,
     enum: ['starter', 'grower', 'finisher'],
     required: true
   },
-  bags: {
+  quantity: {
     type: Number,
     required: true,
-    min: 1,
-    max: 2
+    min: [1, 'Minimum 1 bag required']
+  },
+  status: {
+    type: String,
+    enum: ['pending', 'approved', 'dispatched', 'canceled'],
+    default: 'pending'
+  },
+  unitPrice: {
+    type: Number,
+    default: 50000,
+    min: 0
   },
   amountPaid: {
     type: Number,
-    required: true,
+    default: 0,
     min: 0
-  },
-  amountDue: {
-    type: Number,
-    min: 0,
-    required: true
   },
   dateRequested: {
     type: Date,
     default: Date.now
   },
-  dueDate: {
-    type: Date,
-    default: Date.now
-  }
-});
+  approvedDate: Date,
+  dispatchedDate: Date,
+  canceledDate: Date,
+  rejectionReason: String
+}, { timestamps: true });
 
-module.exports = mongoose.model('FeedOrder', feedOrderSchema);
+module.exports = mongoose.models.FeedOrder || mongoose.model('FeedOrder', feedOrderSchema);

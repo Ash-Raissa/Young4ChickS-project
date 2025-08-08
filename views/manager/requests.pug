@@ -3,19 +3,16 @@ extends ./layout
 block content
   .container-fluid
     .d-flex.justify-content-between.flex-wrap.flex-md-nowrap.align-items-center.pt-3.pb-2
-      h1.h2 Manager Dashboard
-      .btn-toolbar.mb-2.mb-md-0
-        .btn-group.me-2
-          button.btn.btn-sm.btn-outline-secondary Export Report
+      h1.h2 Chick Requests
 
-    // Pending Approvals
+    // Pending Requests
     .card.shadow 
-      .card-header.bg-primary.text-white 
-        h5.card-title.mb-0 Pending Approvals
+      .card-header.text-white 
+        h5.card-title.mb-0 Pending Requests
       .card-body
-        if requests && requests.length > 0
+        if pendingRequests && pendingRequests.length > 0
           .table-responsive
-            table.table.table-hover.table-striped
+            table.custom-table.table.table-hover.table-striped
               thead
                 tr
                   th Farmer
@@ -26,14 +23,14 @@ block content
                   th Date Requested
                   th Actions
               tbody
-                each request in requests
+                each request in pendingRequests
                   tr
-                    td= request.user?.name || 'N/A'
-                    td= request.type
-                    td= request.category
+                    td= request.user ? request.user.firstName + ' ' + request.user.lastName : 'Unknown'
+                    td= request.chickType
+                    td= request.chickCategory
                     td= request.quantity
                     td= request.farmerType === 'starter' ? 'Starter' : 'Returning'
-                    td= request.dateRequest?.toLocaleDateString()
+                    td= moment(request.dateRequest).format('DD-MM-YYYY')
                     td
                       form.d-inline(action=`/requests/approve/${request._id}` method='POST')
                         button.btn.btn-sm.btn-success.me-1(type='submit')
@@ -88,15 +85,23 @@ block content
                   th Quantity
                   th Farmer Type
                   th Date Approved
+                  th Dispatch
               tbody
                 each request in approvedRequests
                   tr
-                    td= request.user?.name || 'N/A'
-                    td= request.type
-                    td= request.category
+                    td= request.user ? request.user.firstName + ' ' + request.user.lastName : 'Unknown'
+                    td= request.chickType
+                    td= request.chickCategory
                     td= request.quantity
                     td= request.farmerType === 'starter' ? 'Starter' : 'Returning'
-                    td= request.approvedDate?.toLocaleDateString()
+                    td= moment(request.approvedDate).format('DD-MM-YYYY')
+                    td
+                      if !request.dispatchedDate
+                        form.d-inline(action=`/requests/dispatch/${request._id}` method='POST')
+                          button.btn.btn-sm.btn-primary(type='submit')
+                            | Dispatch
+                      else
+                        span.text-success Dispatched
         else
           .text-center
             p.text-muted.mt-2 No approved requests yet.
@@ -120,12 +125,12 @@ block content
               tbody
                 each request in dispatchedRequests
                   tr
-                    td= request.user?.name || 'N/A'
-                    td= request.type
-                    td= request.category
+                    td= request.user ? request.user.firstName + ' ' + request.user.lastName : 'Unknown'
+                    td= request.chickType
+                    td= request.chickCategory
                     td= request.quantity
                     td= request.farmerType === 'starter' ? 'Starter' : 'Returning'
-                    td= request.dispatchedDate?.toLocaleDateString()
+                    td= moment(request.dispatchedDate).format('DD-MM-YYYY')
         else
           .text-center
             p.text-muted.mt-2 No dispatched requests yet.
@@ -150,13 +155,13 @@ block content
               tbody
                 each request in canceledRequests
                   tr
-                    td= request.user?.name || 'N/A'
-                    td= request.type
-                    td= request.category
+                    td= request.user ? request.user.firstName + ' ' + request.user.lastName : 'Unknown'
+                    td= request.chickType
+                    td= request.chickCategory
                     td= request.quantity
                     td= request.farmerType === 'starter' ? 'Starter' : 'Returning'
-                    td= request.canceledDate?.toLocaleDateString()
-                    td= request.rejectionReason || '—'
+                    td= moment(request.canceledDate).format('DD-MM-YYYY')
+                    td= request.rejectionReason
         else
           .text-center
             p.text-muted.mt-2 No canceled requests yet.

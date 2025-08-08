@@ -2,55 +2,71 @@ doctype html
 html(lang="en")
   head
     meta(charset="UTF-8")
-    meta(
-      content="width=device-width, initial-scale=1.0" 
-      name="viewport"
-      )
-    title Young4ChickS
-    // Bootstrap 5 CSS
-    link(
-      rel="stylesheet" 
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      )
-    link(
-      rel="stylesheet" 
-      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css"
-      )
-    // Custom CSS
-    link(
-      rel="stylesheet" 
-      href="css/custom.css"
-      )
-    // Font awesome
-    link(
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" 
-      rel="stylesheet"
-      )
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title #{title} | Young4ChickS
+    link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css")
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css")
+    link(rel="stylesheet" href="/css/custom.css")
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css")
   body
-    // Navigation
+    // Navbar
     nav.navbar.navbar-expand-lg.shadow-sm.sticky-top.top-navbar.p-0.m-0
-      a.navbar-brand.myBrand(href="#")
-        // <img src="/assets/logo.png" id="logo" class="myLogo">
+      a.navbar-brand.myBrand(href="/")
         span.brand-part1 Young4
         span.brand-part2 ChickS
-      button.navbar-toggler(
-        data-bs-target="#navbarNav" 
-        data-bs-toggle="collapse" 
-        type="button"
-        )
+      button.navbar-toggler(type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav")
         span.navbar-toggler-icon
       #navbarNav.collapse.navbar-collapse.justify-content-end
         ul.navbar-nav.align-items-center.gap-2
           li.nav-item
-            a.nav-link.active.myLink(href="index.html") Home
+            a.nav-link(href="/" class=page === 'home' ? 'active myLink' : 'myLink') Home
           li.nav-item
-            a.nav-link.myLink(href="about.html") About
+            a.nav-link(href="/about" class=page === 'about' ? 'active myLink' : 'myLink') About
           li.nav-item
-            a.nav-link.myLink(href="services.html") Services
+            a.nav-link(href="/services" class=page === 'services' ? 'active myLink' : 'myLink') Services
           li.nav-item
             a.nav-link.myLink(href="#footer") Contact us
           li.nav-item.ms-2
-            a#login-btn.btn.login-btn(href="/admin/login.html")
+            a#login-btn.btn.login-btn(href="/login")
               i.fas.fa-user.fa-xs.icon-black
               | Login
-              block content
+
+    // Main Content
+    block content
+
+    // Footer
+    footer#footer.custom-footer.py-4.mt-5
+      .container
+        .row
+          .col-md-4.mb-3
+            h5 Young4ChickS
+            p Feeding your dreams
+            .d-flex.gap-3.mt-3
+              a.text-decoration-none(href="#")
+                i.fab.fa-facebook-f
+              a.text-decoration-none(href="#")
+                i.fab.fa-twitter
+              a.text-decoration-none(href="#")
+                i.fab.fa-instagram
+              a.text-decoration-none(href="#")
+                i.fab.fa-whatsapp
+          .col-md-4.mb-3
+            h5 Help
+            ul.list-unstyled
+              li
+                a.text-decoration-none(href="#") Support Center
+              li
+                a.text-decoration-none(href="#") FAQs
+          .col-md-4.mb-3
+            h5 Contact
+            p.mb-1 Email: support@young4chicks.org
+            p.mb-1 Tel: +256 707299304
+            p.mb-0 Location: Kampala, Uganda
+        .text-center.pt-3.border-top.border-secondary.mt-4
+          p
+            | © 2025
+            a(href="/") Young4ChickS
+            | . All rights reserved.
+
+    // Scripts
+    script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js")

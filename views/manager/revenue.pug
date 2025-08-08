@@ -1,0 +1,68 @@
+extends ./layout
+
+block content
+  .container.mt-5
+    .row
+      .col-md-6
+        .card.border-success.mb-3
+          .card-body
+            h2 Revenue Summary
+              p.lead.text-success
+                strong Total Revenue: UGX #{totalRevenue.toLocaleString()}
+              
+
+    //Chick Sales
+    .card.shadow.mb-4
+      .card-header
+        h5.text-white.mb-0 Chick Sales (Approved or Dispatched Orders)
+      .card-body
+        if chickSales && chickSales.length > 0
+          .table-responsive
+            table.table.table-bordered.table-striped
+              thead
+                tr
+                  th Farmer
+                  th Quantity
+                  th Unit Price (UGX)
+                  th Total Price (UGX)
+                  th Status
+                  th Date Approved
+              tbody
+                each sale in chickSales
+                  tr
+                    td= sale.user ? `${sale.user.firstName} ${sale.user.lastName}` : 'Unknown'
+                    td= sale.quantity
+                    td= sale.unitPrice.toLocaleString()
+                    td= (sale.totalPrice || (sale.quantity * sale.unitPrice)).toLocaleString()
+                    td= sale.status
+                    td= moment(sale.approvedDate).format('DD-MM-YYYY')
+        else
+          p.text-muted.text-center.mt-3 No chick sales found.
+
+    // 🪵 Feed Sales
+    .card.shadow.mb-4
+      .card-header
+        h5.text-white.mb-0 Feed Sales (Approved or Dispatched Orders)
+      .card-body
+        if feedSales && feedSales.length > 0
+          .table-responsive
+            table.table.table-bordered.table-striped
+              thead
+                tr
+                  th Farmer
+                  th Quantity
+                  th Unit Price (UGX)
+                  th Total Paid (UGX)
+                  th Status
+                  th Date Approved
+              tbody
+                each order in feedSales
+                  tr
+                    td= order.user ? `${order.user.firstName} ${order.user.lastName}` : 'Unknown'
+                    td= order.quantity
+                    td= (order.unitPrice || 0).toLocaleString()
+                    td= (order.amountPaid || (order.quantity * (order.unitPrice || 0))).toLocaleString()
+                    td= order.status
+                    td= moment(order.approvedDate).format('DD-MM-YYYY')
+        else
+          p.text-muted.text-center.mt-3 No feed sales found.

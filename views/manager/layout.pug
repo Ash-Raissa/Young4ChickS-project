@@ -2,27 +2,32 @@ doctype html
 html(lang="en")
   head
     meta(charset="UTF-8")
-    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
     title Young4Chicks - #{title || 'Dashboard'}
-    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css")
-    link(rel='stylesheet', href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css')
-    link(rel="stylesheet" href="/css/dash.css")
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css")
+    link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css")
+    link(rel="stylesheet", href="/css/dash.css")
+  
   body
-    if success_msg
-      .flash-message.flash-success= success_msg
-    if error_msg
-      .flash-message.flash-error= error_msg
+    #sidebarMenu
+      include ./sidebar
 
-    .container-fluid
-      .row
-        // Sidebar column (e.g. 3 out of 12 columns)
-        .col-md-3.col-lg-2.bg-light.p-0
-          include ./sidebar
+    .main-content
+      if messages.success
+        each msg in messages.success
+          .alert.alert-success(role='alert')= msg
 
-        // Main content area (remaining columns)
-        .col-md-9.col-lg-10.main-content
-          block content
+      if messages.error
+        each msg in messages.error
+          .alert.alert-danger(role='alert')= msg
+
+      block content
 
     block scripts
-      
       script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js")
+      script.
+        setTimeout(() => {
+          const alert = document.querySelector('.alert');
+          if(alert) alert.classList.remove('show');
+        }, 5000); // hide after 5 seconds
+

@@ -3,12 +3,13 @@ html {
 }
 
 body {
-  font-family: 'Times New Roman', Times, serif;
+  font-family: 'Inter',sans-serif;
+  font-size: 14px
 }
 
 /*  Navbar Styles */
 .top-navbar {
-  background-color: #f3e2d3;
+  background-color: white;
 
 }
 
@@ -33,7 +34,7 @@ body {
 
 /* CSS */
 .navbar-brand {
-  font-size: 30px;
+  font-size: 35px;
   font-weight: bold;
   text-decoration: none;
 }
@@ -70,7 +71,8 @@ body {
 }
 
 #login-btn:hover {
-  background-color:rgb(155, 221, 155);
+  background-color:#fff;
+  color: black;
 }
 
 /* Icon Styling */
@@ -81,12 +83,12 @@ body {
 
 /* Hero Section Style */
 .hero-section {
-  padding: 40px 0;
+  padding: 30px 0;
   background-color: #014b27;
 }
 
 .hero-img {
-  max-height: 350px;
+  max-height: 400px;
   object-fit: cover;
   border-radius: 20px;
 }
@@ -102,9 +104,10 @@ p a{
   color: orange
 }
 .hero-text h1 {
-  font-size: 2.9rem;
+  font-size: 3rem;
   font-weight: bold;
   color: #e67e22;
+
 }
 
 .btn:hover {

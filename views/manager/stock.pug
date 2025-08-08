@@ -2,92 +2,117 @@ extends ./layout
 
 block content
   .container-fluid
-    // ✅ Flash Messages Here
-    if success && success.length
-      .alert.alert-success.alert-dismissible.fade.show(role='alert')
-        | #{success[0]}
-        button.btn-close(type='button', data-bs-dismiss='alert', aria-label='Close')
-
-    if error && error.length
-      .alert.alert-danger.alert-dismissible.fade.show(role='alert')
-        | #{error[0]}
-        button.btn-close(type='button', data-bs-dismiss='alert', aria-label='Close')
-
     .d-flex.justify-content-between.align-items-center.mb-4
       h1 Stock Management
       .btn-group
-        button.btn.btn-primary.mr-2(
+        button.btn.btn-outline-success.mr-2(
           type='button' 
           data-bs-toggle='modal' 
           data-bs-target='#addChickStockModal'
         )
           i.fas.fa-plus.mr-1
           |  Add Chick Stock
-        button.btn.btn-success(
+        button.btn.btn-outline-warning(
           type='button'
           data-bs-toggle='modal'
           data-bs-target='#addFeedStockModal'
         )
           i.fas.fa-plus.mr-1
           |  Add Feed Stock
+
     .row
-      // Chick Stock Column
-      .col-12
-        .card
-          .card-header.bg-primary.text-white
-            h3.mb-0
-              |  Chick Stock
+      .col-md-6
+        .card.border-success.mb-3
           .card-body
-            table.table.table-striped
+            h5 Total Chick Stock
+            p.card-text #{totalChickCount} chicks available
+
+      .col-md-6
+        .card.border-success.mb-3
+          .card-body
+            h5 Total Feed Stock
+            p.card-text #{totalFeedCount} bags of feed available
+
+
+    // Chick Stock Card
+    .row
+      .col-12
+        .card.shadow
+          .card-header.text-white
+            h5.text-white.mb-0 Chick Stock
+          .card-body
+            table.custom-table.table.table-hover.table-striped
               thead
                 tr
                   th Category
                   th Type
                   th Quantity
-                  th arrival Date
+                  th Arrival Date
                   th Age (Days)
                   th Source
+                  th Action
               tbody
-                each stock in chickStock
+                if chickStock && chickStock.length
+                  each stock in chickStock
+                    tr
+                      td= stock.chickCategory
+                      td= stock.chickType
+                      td= stock.quantity
+                      td= moment(stock.arrivalDate).format('DD-MM-YYYY')
+                      td= stock.ageInDays
+                      td= stock.source
+                      td
+                        .d-flex.gap-1.align-items-center
+                          a#btn-edit.btn.btn-sm.btn-warning(href='/stock/' + stock._id) Edit
+                          form(
+                            method="POST",
+                            action="/manager/stock/delete/" + stock._id,
+                            class="m-0 p-0",
+                            style="display:inline;",
+                            onsubmit="return confirm('Are you sure you want to delete this stock?')"
+                          )
+                            button#btn-delete.btn.btn-sm.btn-danger(type="submit") Delete
+                else
                   tr
-                    td= stock.category
-                    td= stock.type
-                    td= stock.quantity
-                    td= stock.arrivalDate.toDateString()
-                    td= stock.ageInDays
-                    td= stock.source
-                    td
-                      button.btn.btn-sm.btn-info Edit
-                      |  
-                      button.btn.btn-sm.btn-danger Delete
+                    td(colspan='7') No chick stock available.
 
-      // Feed Stock Column
-    .row
+    // Feed Stock Card
+    .row.mt-4
       .col-12
-        .card
-          .card-header.bg-success.text-white
-            h3.mb-0
-              |  Feed Stock
+        .card.shadow
+          .card-header.text-white
+            h5.text-white.mb-0 Feed Stock
           .card-body
-            table.table.table-striped
+            table.custom-table.table.table-hover.table-striped
               thead
                 tr
                   th Type
                   th Quantity
                   th Stock Date
-                  th Source(Supplier)
+                  th Source (Supplier)
                   th Actions
               tbody
-                each feed in feedStock
+                if feedStock && feedStock.length
+                  each feed in feedStock
+                    tr
+                      td= feed.feedType
+                      td= feed.quantity
+                      td= moment(feed.stockDate).format('DD-MM-YYYY')
+                      td= feed.source
+                      td
+                        .d-flex.gap-1.align-items-center
+                          a#btn-edit.btn.btn-sm.btn-warning(href='/feed-stock/' + feed._id) Edit
+                          form(
+                            method="POST",
+                            action="/manager/feed-stock/delete/" + feed._id,
+                            class="m-0 p-0",
+                            style="display:inline;",
+                            onsubmit="return confirm('Are you sure you want to delete this stock?')"
+                          )
+                            button#btn-delete.btn.btn-sm.btn-danger(type="submit") Delete
+                else
                   tr
-                    td= feed.type
-                    td= feed.quantity
-                    td= feed.stockDate
-                    td= feed.source
-                    td
-                      button.btn.btn-sm.btn-info Edit
-                      |  
-                      button.btn.btn-sm.btn-danger Delete
+                    td(colspan='5') No feed stock available.
 
   // Chick Stock Modal
   #addChickStockModal.modal.fade(tabindex='-1', aria-labelledby='addChickStockModalLabel', aria-hidden='true')
@@ -100,13 +125,13 @@ block content
           form(method='POST' action='/manager/add-stock')
             .form-group
               label(for='chickType') Type:
-              select#chickType.form-control(type='text' name='type')
+              select#chickType.form-control(name='chickType')
                 option(value='') Select Type
                 option(value='broiler') Broiler
                 option(value='layer') Layer
             .form-group
               label(for='chickCategory') Category:
-              select#chickCategory.form-control(name='category')
+              select#chickCategory.form-control(name='chickCategory')
                 option(value='') Select Category
                 option(value='exotic') Exotic
                 option(value='local') Local
@@ -122,9 +147,9 @@ block content
             .form-group
               label(for='source') Source(supplier):
               input#source.form-control(type='text' name='source')
-            button.btn.btn-primary(type='submit') Add Stock
+            button.btn.btn-success(type='submit') Add Stock
 
-  //- // Feed Stock Modal
+  // Feed Stock Modal
   #addFeedStockModal.modal.fade(tabindex='-1', aria-labelledby='addFeedStockModalLabel', aria-hidden='true')
     .modal-dialog
       .modal-content
@@ -135,12 +160,11 @@ block content
           form(method='POST' action='/manager/add-feed')
             .form-group
               label(for='type') Type:
-              select#feedType.form-control(type='text' name='type')
+              select#feedType.form-control(name='feedType')
                 option(value='') Select Type
                 option(value='starter') Starter
                 option(value='grower') Grower
                 option(value='finisher') Finisher
-                option(value='layer') Layer
             .form-group
               label(for='quantity') Quantity (bags):
               input#feedQuantity.form-control(type='number' name='quantity' min='1')

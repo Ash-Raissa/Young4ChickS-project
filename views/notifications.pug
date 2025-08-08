@@ -1,0 +1,36 @@
+extends manager/layout 
+
+block content
+  .container.mt-5
+    .card.shadow-sm
+      .card-header
+        h2.text-white.mb-0 Notifications
+
+      .card-body
+        if notifications.length > 0
+          ul.list-group
+            each notif in notifications
+              li.list-group-item(class= !notif.isRead ? 'notification-unread' : 'notification-read')
+                span(class= !notif.isRead ? 'text-success' : 'text-dark')
+                  | #{notif.message}
+                br
+                // Add data-time attribute for JS to read original date
+                small.notification-time.text-muted(data-time=notif.createdAt) #{moment(notif.createdAt).format('DD-MM-YYYY HH:mm')}
+          hr
+          form(action="/notifications/mark-all-read" method="POST")
+            button.btn.btn-sm.btn-success(type="submit") Mark All as Read
+        else
+          p.text-muted No notifications found.
+
+block scripts
+  // Load moment.js from CDN
+  script(src="https://cdn.jsdelivr.net/npm/moment@2.29.1/moment.min.js")
+  script.
+    function updateTimes() {
+      document.querySelectorAll('.notification-time').forEach(el => {
+        const time = el.getAttribute('data-time');
+        el.innerText = moment(time).fromNow();
+      });
+    }
+    updateTimes();
+    setInterval(updateTimes, 60000)

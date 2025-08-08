@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 const feedStockSchema = new mongoose.Schema({
-    type: {
+    feedType: {
         type: String,
         required: true
     },
@@ -11,8 +11,7 @@ const feedStockSchema = new mongoose.Schema({
         min: 0
     },
     stockDate: {
-        type: Date,
-        default: Date.now
+        type: Date
     },
     source: {
         type: String,
@@ -20,4 +19,4 @@ const feedStockSchema = new mongoose.Schema({
     }
 
 });
-module.exports = mongoose.model('FeedsStock', feedStockSchema);
+module.exports = mongoose.model('FeedStock', feedStockSchema);

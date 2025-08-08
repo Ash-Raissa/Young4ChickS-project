@@ -2,137 +2,162 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Farmer Dashboard | Young4ChickS</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/custom.css" rel="stylesheet"> <!-- Your custom CSS (e.g. glassmorphism) -->
-    <style>
-        .glass-card {
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 16px;
-            padding: 30px;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Dashboard | Young4ChickS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/custom.css" rel="stylesheet">
+  <style>
+    body {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: #198754;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .sidebar .nav-link {
+      color: #fff;
+    }
+
+    .sidebar .nav-link:hover {
+      background-color: #157347;
+    }
+
+    .main-content {
+      flex-grow: 1;
+      padding: 30px;
+      background-color: #f8f9fa;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+  </style>
 </head>
 
-<body class="bg-light">
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar d-flex flex-column p-3">
+    <h4 class="text-white mb-4">Young4ChickS</h4>
+    <ul class="nav nav-pills flex-column mb-auto">
+      <li><a href="/farmer/dashboard" class="nav-link">Dashboard</a></li>
+      <li><a href="/chick-request" class="nav-link">Request Chicks</a></li>
+      <li><a href="/feed-request" class="nav-link">Request Feed</a></li>
+      <li><a href="/request-history" class="nav-link">Request History</a></li>
+      <li><a href="/profile" class="nav-link">Profile</a></li>
+      <li><a href="/logout" class="nav-link text-danger">Logout</a></li>
+    </ul>
+  </div>
 
-    <div class="container mt-5">
-        <div class="glass-card shadow-lg">
-            <h2 class="text-center text-success mb-4">Farmer Dashboard</h2>
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="glass-card shadow-lg">
+      <h2 class="text-center text-success mb-4">Farmer Dashboard</h2>
 
-            <!-- Welcome -->
-            <div class="mb-4">
-                <h5 class="text-muted">Welcome back, <strong>John Doe</strong></h5>
-                <p class="text-secondary small">Track your chick and feed requests in one place.</p>
-            </div>
+      <!-- Welcome -->
+      <div class="mb-4">
+        <h5 class="text-muted">Welcome back, <strong>John Doe</strong></h5>
+        <p class="text-secondary small">Track your chick and feed requests in one place.</p>
+      </div>
 
-            <!-- Quick Actions -->
-            <div class="row mb-4">
-                <div class="col-md-6 mb-3">
-                    <a href="/chick-request" class="btn btn-outline-success w-100">🐣 Request Chicks</a>
-                </div>
-                <div class="col-md-6 mb-3">
-                    <a href="/feed-request" class="btn btn-outline-warning w-100">🧺 Request Feed Stock</a>
-                </div>
-            </div>
-
-            <!-- Chick Request Status -->
-            <div class="mb-4">
-                <h5 class="text-success">Chick Request Status</h5>
-                <table class="table table-sm table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Quantity</th>
-                            <th>Type</th>
-                            <th>Status</th>
-                            <th>Remarks</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Replace with dynamic rows -->
-                        <tr>
-                            <td>2025-07-10</td>
-                            <td>100</td>
-                            <td>Broilers</td>
-                            <td><span class="badge bg-success">Approved</span></td>
-                            <td>Ready for pickup</td>
-                        </tr>
-                        <tr>
-                            <td>2025-03-01</td>
-                            <td>100</td>
-                            <td>Layers</td>
-                            <td><span class="badge bg-warning text-dark">Pending</span></td>
-                            <td>-</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Feed Stock Request -->
-            <div class="mb-4">
-                <h5 class="text-success">Feed Stock Request</h5>
-                <table class="table table-sm table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Quantity (bags)</th>
-                            <th>Status</th>
-                            <th>Payment Due</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Replace with dynamic rows -->
-                        <tr>
-                            <td>2025-07-12</td>
-                            <td>2</td>
-                            <td><span class="badge bg-success">Issued</span></td>
-                            <td>2025-09-12</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Request History -->
-            <div class="mb-4">
-                <h5 class="text-success">Request History</h5>
-                <a href="/request-history" class="btn btn-outline-secondary">View Full History →</a>
-            </div>
-
-            <!-- Profile Summary -->
-            <div class="mb-4">
-                <h5 class="text-success">Your Profile</h5>
-                <ul class="list-group">
-                    <li class="list-group-item">Name: John Doe</li>
-                    <li class="list-group-item">Age: 25</li>
-                    <li class="list-group-item">Gender: Male</li>
-                    <li class="list-group-item">NIN: CF1234567890</li>
-                    <li class="list-group-item">Recommender: Jane Recommender (RN9876543210)</li>
-                    <li class="list-group-item">Contact: +256 770 123456</li>
-                </ul>
-            </div>
-
-            <!-- Notifications -->
-            <div class="mb-4">
-                <h5 class="text-success">Notifications</h5>
-                <ul class="list-group">
-                    <li class="list-group-item">Your feed stock is ready for pickup.</li>
-                    <li class="list-group-item">New chicks available from 25th July.</li>
-                </ul>
-            </div>
-
-            <!-- Logout -->
-            <div class="text-end">
-                <a href="/logout" class="btn btn-danger">Logout</a>
-            </div>
+      <!-- Quick Actions -->
+      <div class="row mb-4">
+        <div class="col-md-6 mb-3">
+          <a href="/chick-request" class="btn btn-outline-success w-100">Request Chicks</a>
         </div>
-    </div>
+        <div class="col-md-6 mb-3">
+          <a href="/feed-request" class="btn btn-outline-warning w-100">Request Feed Stock</a>
+        </div>
+      </div>
 
+      <!-- Chick Request Status -->
+      <div class="mb-4">
+        <h5 class="text-success">Chick Request Status</h5>
+        <table class="table table-sm table-bordered">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Quantity</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2025-07-10</td>
+              <td>100</td>
+              <td>Broilers</td>
+              <td><span class="badge bg-success">Approved</span></td>
+              <td>Ready for pickup</td>
+            </tr>
+            <tr>
+              <td>2025-03-01</td>
+              <td>100</td>
+              <td>Layers</td>
+              <td><span class="badge bg-warning text-dark">Pending</span></td>
+              <td>-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Feed Stock Request -->
+      <div class="mb-4">
+        <h5 class="text-success">Feed Stock Request</h5>
+        <table class="table table-sm table-bordered">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Quantity (bags)</th>
+              <th>Status</th>
+              <th>Payment Due</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2025-07-12</td>
+              <td>2</td>
+              <td><span class="badge bg-success">Issued</span></td>
+              <td>2025-09-12</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Profile Summary -->
+      <div class="mb-4">
+        <h5 class="text-success">Your Profile</h5>
+        <ul class="list-group">
+          <li class="list-group-item">Name: John Doe</li>
+          <li class="list-group-item">Age: 25</li>
+          <li class="list-group-item">Gender: Male</li>
+          <li class="list-group-item">NIN: CF1234567890</li>
+          <li class="list-group-item">Recommender: Jane Recommender (RN9876543210)</li>
+          <li class="list-group-item">Contact: +256 770 123456</li>
+        </ul>
+      </div>
+
+      <!-- Notifications -->
+      <div class="mb-4">
+        <h5 class="text-success">Notifications</h5>
+        <ul class="list-group">
+          <li class="list-group-item">Your feed stock is ready for pickup.</li>
+          <li class="list-group-item">New chicks available from 25th July.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </body>
 
 </html>

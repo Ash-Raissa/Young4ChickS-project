@@ -1,0 +1,148 @@
+extends ./layout
+
+block content
+  .container-fluid
+    .d-flex.justify-content-between.flex-wrap.flex-md-nowrap.align-items-center.pt-3.pb-2
+      h1.h2 Feed Orders
+    // Pending Requests
+    .card.shadow 
+      .card-header.text-white 
+        h5.card-title.mb-0 Pending Feed Requests
+      .card-body
+        if pendingFeedRequests && pendingFeedRequests.length > 0
+          .table-responsive
+            table.custom-table.table.table-hover.table-striped
+              thead
+                tr
+                  th Farmer
+                  th Feed Type
+                  th Number of Bags
+                  th Request Date
+                  th Actions
+              tbody
+                each request in pendingFeedRequests
+                  tr
+                    td= request.user ? request.user.firstName + ' ' + request.user.lastName : 'Unknown'
+                    td= request.feedType
+                    td= request.quantity
+                    td= moment(request.dateRequest).format('DD-MM-YYYY')
+                    td
+                      form.d-inline(action=`/feed-requests/approve/${request._id}` method='POST')
+                        button.btn.btn-sm.btn-success.me-1(type='submit')
+                          i.fas.fa-check.me-1
+                          | Approve 
+                      button.btn.btn-sm.btn-danger(
+                        type='button', 
+                        data-bs-toggle='modal', 
+                        data-bs-target=`#rejectModal-${request._id}`
+                      )
+                        i.fas.fa-times.me-1
+                        | Reject
+
+                      // Reject Modal
+                      .modal.fade(id=`rejectModal-${request._id}` tabindex='-1' aria-hidden='true')
+                        .modal-dialog
+                          .modal-content 
+                            form(action=`/feed-requests/reject/${request._id}` method='POST')
+                              .modal-header 
+                                h5.modal-title Reject Request 
+                                button.btn-close(type='button' data-bs-dismiss='modal')
+                              .modal-body 
+                                p Are you sure you want to reject this request?
+                                .mb-3 
+                                  label.form-label(for=`reason-${request._id}`) Reason For Rejection 
+                                  textarea.form-control(
+                                    id=`reason-${request._id}`,
+                                    name='rejectionReason',
+                                    rows='3',
+                                    placeholder='Enter reason for rejection (optional)'
+                                  )
+                              .modal-footer 
+                                button.btn.btn-secondary(type='button' data-bs-dismiss='modal') Cancel 
+                                button.btn.btn-danger(type='submit') Confirm Rejection
+        else 
+          .text-center
+            p.text-muted.mt-4 No pending requests found.
+
+    //Recently Approved
+    .card.shadow.mt-4
+      .card-header.bg-success.text-white
+        h5.card-title.mb-0 Recently Approved
+      .card-body
+        if approvedFeedRequests && approvedFeedRequests.length > 0
+          .table-responsive
+            table.table.table-hover.table-striped
+              thead
+                tr
+                  th Farmer
+                  th Feed Type
+                  th Number of Bags
+                  th Date Approved
+                  th Dispatch
+              tbody
+                each request in approvedFeedRequests
+                  tr
+                    td= request.user ? request.user.firstName + ' ' + request.user.lastName : 'Unknown'
+                    td= request.feedType
+                    td= request.quantity
+                    td= moment(request.approvedDate).format('DD-MM-YYYY')
+                    td
+                      form(action=`/feed-requests/dispatch/${request._id}` method='POST')
+                        button.btn.btn-sm.btn-primary(type='submit')
+                          | Dispatch
+        else
+          .text-center
+            p.text-muted.mt-2 No approved requests yet.
+
+
+    // Recently Dispatched
+    .card.shadow.mt-4
+      .card-header.bg-info.text-white
+        h5.card-title.mb-0 Recently Dispatched
+      .card-body
+        if dispatchedFeedRequests && dispatchedFeedRequests.length > 0
+          .table-responsive
+            table.table.table-hover.table-striped
+              thead
+                tr
+                  th Farmer
+                  th Feed Type
+                  th Number of Bags
+                  th Date Dispatched
+              tbody
+                each request in dispatchedFeedRequests
+                  tr
+                    td= request.user ? request.user.firstName + ' ' + request.user.lastName : 'Unknown'
+                    td= request.feedType
+                    td= request.quantity
+                    td= moment(request.dispatchedDate).format('DD-MM-YYYY')
+        else
+          .text-center
+            p.text-muted.mt-2 No dispatched requests yet.
+
+    // Recently Canceled
+    .card.shadow.mt-4
+      .card-header.bg-danger.text-white
+        h5.card-title.mb-0 Recently Canceled
+      .card-body
+        if canceledFeedRequests && canceledFeedRequests.length > 0
+          .table-responsive
+            table.table.table-hover.table-striped
+              thead
+                tr
+                  th Farmer
+                  th Feed Type
+                  th Number of Bags
+                  th Date Canceled
+                  th Reason
+              tbody
+                each request in canceledFeedRequests
+                  tr
+                    td= request.user ? request.user.firstName + ' ' + request.user.lastName : 'Unknown'
+                    td= request.feedType
+                    td= request.quantity
+                    td= moment(request.canceledDate).format('DD-MM-YYYY')
+                    td= request.rejectionReason || '-'
+        else
+          .text-center
+            p.text-muted.mt-2 No canceled requests yet.

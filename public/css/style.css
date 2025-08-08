@@ -1,10 +1,11 @@
 body {
-  background-color: rgb(240, 219, 181);
-  font-family: 'Times New Roman', Times, serif;
-  font-size: 15px
+  background-color: white;
+  font-family: 'Inter',sans-serif;
+  font-size: 14px
 }
 
-.register-section {
+.register-section
+.request-section {
   padding: 60px 0;
 }
 
@@ -18,7 +19,7 @@ body {
 }
 
 .form-glass {
-  background: rgba(107, 231, 155, 0.1);
+  background: rgba(108, 241, 159, 0.1);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   border-radius: 16px;
@@ -78,18 +79,18 @@ p a {
 }
 
 .btn:hover {
-  background-color: #05641c;
+  background-color: rgb(60, 158, 60);
 }
 
 input::placeholder,
 select {
-  font-size: 0.9rem;
+  font-size: 0.8rem;
 }
 
 .form-control,
 .form-select {
   border-radius: 10px;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   padding: 10px;
   border: 1px solid #ccc;
 }
@@ -99,9 +100,9 @@ select {
   box-shadow: 0 0 0 0.15rem rgba(4, 63, 18, 0.25);
 
 }
-.form-control::placeholder {
+/* .form-control::placeholder {
   color: black;
-}
+} */
 
 .form-check-label,
 .form-check a {
