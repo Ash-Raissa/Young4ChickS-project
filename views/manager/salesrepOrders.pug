@@ -1,0 +1,175 @@
+extends ./layout 
+
+block content
+  .container-fluid
+    .d-flex.justify-content-between.flex-wrap.flex-md-nowrap.align-items-center.pt-3.pb-2
+      h1.h2 Sales Rep Chick Orders
+
+    // Pending Requests
+    .card.shadow 
+      .card-header.bg-warning.text-dark
+        h5.card-title.mb-0 Pending Orders
+      .card-body
+        if pendingRequests && pendingRequests.length > 0
+          .table-responsive
+            table.custom-table.table.table-hover.table-striped
+              thead
+                tr
+                  th Farmer
+                  th Sales Rep
+                  th Type
+                  th Category
+                  th Quantity
+                  th Farmer Type
+                  th Date Requested
+                  th Actions
+              tbody
+                each request in pendingRequests
+                  tr
+                    td= request.farmerId ? request.farmerId.firstName + ' ' + request.farmerId.lastName : 'Unknown'
+                    td= request.salesRep ? request.salesRep.firstName + ' ' + request.salesRep.lastName : 'Unknown'
+                    td= request.chickType
+                    td= request.chickCategory
+                    td= request.quantity
+                    td= request.farmerType === 'starter' ? 'Starter' : 'Returning'
+                    td= moment(request.createdAt).format('DD-MM-YYYY')
+                    td
+                      form.d-inline(action=`/manager/orders/approve/${request._id}` method='POST')
+                        button.btn.btn-sm.btn-success.me-1(type='submit')
+                          i.fas.fa-check.me-1
+                          | Approve 
+                      button.btn.btn-sm.btn-danger(
+                        type='button', 
+                        data-bs-toggle='modal', 
+                        data-bs-target=`#rejectModal-${request._id}`
+                      )
+                        i.fas.fa-times.me-1
+                        | Reject
+
+                      // Reject Modal
+                      .modal.fade(id=`rejectModal-${request._id}` tabindex='-1' aria-hidden='true')
+                        .modal-dialog
+                          .modal-content 
+                            form(action=`/manager/orders/reject/${request._id}` method='POST')
+                              .modal-header 
+                                h5.modal-title Reject Request 
+                                button.btn-close(type='button' data-bs-dismiss='modal')
+                              .modal-body 
+                                p Are you sure you want to reject this request?
+                                .mb-3 
+                                  label.form-label(for=`reason-${request._id}`) Reason For Rejection 
+                                  textarea.form-control(
+                                    id=`reason-${request._id}`,
+                                    name='rejectionReason',
+                                    rows='3',
+                                    placeholder='Enter reason for rejection (optional)'
+                                  )
+                              .modal-footer 
+                                button.btn.btn-secondary(type='button' data-bs-dismiss='modal') Cancel 
+                                button.btn.btn-danger(type='submit') Confirm Rejection
+        else 
+          .text-center
+            p.text-muted.mt-4 No pending orders found.
+
+    // Approved Requests
+    .card.shadow.mt-4
+      .card-header.bg-success.text-white
+        h5.card-title.mb-0 Approved Orders
+      .card-body
+        if approvedRequests && approvedRequests.length > 0
+          .table-responsive
+            table.table.table-hover.table-striped
+              thead
+                tr
+                  th Farmer
+                  th Sales Rep
+                  th Type
+                  th Category
+                  th Quantity
+                  th Farmer Type
+                  th Date Approved
+                  th Dispatch
+              tbody
+                each request in approvedRequests
+                  tr
+                    td= request.farmerId ? request.farmerId.firstName + ' ' + request.farmerId.lastName : 'Unknown'
+                    td= request.salesRep ? request.salesRep.firstName + ' ' + request.salesRep.lastName : 'Unknown'
+                    td= request.chickType
+                    td= request.chickCategory
+                    td= request.quantity
+                    td= request.farmerType === 'starter' ? 'Starter' : 'Returning'
+                    td= moment(request.approvedDate).format('DD-MM-YYYY')
+                    td
+                      if !request.dispatchedDate
+                        form.d-inline(action=`/manager/orders/dispatch/${request._id}` method='POST')
+                          button.btn.btn-sm.btn-primary(type='submit')
+                            | Dispatch
+                      else
+                        span.text-success Dispatched
+        else
+          .text-center
+            p.text-muted.mt-2 No approved orders yet.
+
+    // Dispatched Requests
+    .card.shadow.mt-4
+      .card-header.bg-info.text-white
+        h5.card-title.mb-0 Dispatched Orders
+      .card-body
+        if dispatchedRequests && dispatchedRequests.length > 0
+          .table-responsive
+            table.table.table-hover.table-striped
+              thead
+                tr
+                  th Farmer
+                  th Sales Rep
+                  th Type
+                  th Category
+                  th Quantity
+                  th Farmer Type
+                  th Date Dispatched
+              tbody
+                each request in dispatchedRequests
+                  tr
+                    td= request.farmerId ? request.farmerId.firstName + ' ' + request.farmerId.lastName : 'Unknown'
+                    td= request.salesRep ? request.salesRep.firstName + ' ' + request.salesRep.lastName : 'Unknown'
+                    td= request.chickType
+                    td= request.chickCategory
+                    td= request.quantity
+                    td= request.farmerType === 'starter' ? 'Starter' : 'Returning'
+                    td= moment(request.dispatchedDate).format('DD-MM-YYYY')
+        else
+          .text-center
+            p.text-muted.mt-2 No dispatched orders yet.
+
+    // Cancelled Requests
+    .card.shadow.mt-4
+      .card-header.bg-danger.text-white
+        h5.card-title.mb-0 Cancelled Orders
+      .card-body
+        if cancelledRequests && cancelledRequests.length > 0
+          .table-responsive
+            table.table.table-hover.table-striped
+              thead
+                tr
+                  th Farmer
+                  th Sales Rep
+                  th Type
+                  th Category
+                  th Quantity
+                  th Farmer Type
+                  th Date Cancelled
+                  th Reason
+              tbody
+                each request in cancelledRequests
+                  tr
+                    td= request.farmerId ? request.farmerId.firstName + ' ' + request.farmerId.lastName : 'Unknown'
+                    td= request.salesRep ? request.salesRep.firstName + ' ' + request.salesRep.lastName : 'Unknown'
+                    td= request.chickType
+                    td= request.chickCategory
+                    td= request.quantity
+                    td= request.farmerType === 'starter' ? 'Starter' : 'Returning'
+                    td= moment(request.canceledDate).format('DD-MM-YYYY')
+                    td= request.rejectionReason || 'N/A'
+        else
+          .text-center
+            p.text-muted.mt-2 No cancelled orders yet.

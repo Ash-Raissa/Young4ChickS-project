@@ -16,6 +16,10 @@ if currentUser && (currentUser.role === 'manager')
             i.fa-solid.fa-list.me-2
             | Chick Requests
         li.nav-item
+          a.nav-link(href='/manager/orders')
+            i.fa-solid.fa-list.me-2
+            | Sales Rep Orders    
+        li.nav-item
           a.nav-link(href='/manager/feed-requests')
             i.fa-solid.fa-wheat-awn.me-2
             | Feed Requests
@@ -27,6 +31,31 @@ if currentUser && (currentUser.role === 'manager')
           a.nav-link(href='/manager/revenue')
             i.fa-solid.fa-chart-line.me-2
             | Revenue
+        li.nav-item
+          a.nav-link(href='/notifications')
+            i.fa-solid.fa-bell.me-2
+            if unreadCount > 0
+              span.dot
+            | Notifications   
+        li.nav-item
+          a.nav-link(href='/logout')
+            i.fa-solid.fa-right-from-bracket.me-2
+            | Sign out
+
+// For Sales Rep
+if currentUser && (currentUser.role === 'salesrep')
+  nav#sidebarMenu.col-md-3.col-lg.d-md-block.sidebar.collapse
+    .position-sticky.pt-3
+      ul.nav.flex-column
+      
+        li.nav-item
+          a.nav-link(href='/salesrep/dashboard')
+            i.fa-solid.fa-gauge-high.me-2
+            | Dashboard            
+        li.nav-item
+          a.nav-link.active(href='/salesrep/orders')
+            i.fa-solid.fa-list.me-2
+            | All orders       
         li.nav-item
           a.nav-link(href='/notifications')
             i.fa-solid.fa-bell.me-2

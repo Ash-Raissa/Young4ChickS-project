@@ -17,8 +17,8 @@ exports.ensureManager = (req,res,next)=> {
 }
 
 //ensure user is a sales Rep
-exports.ensureSaleRep = (req,res,next)=> {
-    if(req.session.user && req.session.user.role === 'sales_rep'){
+exports.ensureSalesRep = (req,res,next)=> {
+    if(req.session.user && req.session.user.role === 'salesrep'){
         return next();
     }
     res.redirect('/'); //unauthenticated sales reps are sent back to login page

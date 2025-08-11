@@ -18,7 +18,10 @@ const indexRoutes = require('./routes/indexRoutes');
 const farmerRoutes = require('./routes/farmerRoutes');
 const authRoutes = require('./routes/authRoutes');
 const managerRoutes = require('./routes/managerRoutes');
+const requestRoutes = require('./routes/requestRoutes');
+const salesrepRoutes = require('./routes/salesrepRoutes');
 const notificationsRoute = require('./routes/notifRoutes');
+
 
 // 2. Instantiations
 const app = express();
@@ -113,7 +116,11 @@ app.use('/', indexRoutes);
 app.use('/', farmerRoutes);
 app.use('/', authRoutes);
 app.use('/', managerRoutes);
+app.use('/', salesrepRoutes);
+app.use('/', requestRoutes);
 app.use('/', notificationsRoute);
+
+
 
 // 404 handler
 app.use((req, res) => {

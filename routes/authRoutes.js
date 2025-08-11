@@ -46,8 +46,8 @@ router.post('/login', passport.authenticate('local', {
 
     if (req.user.role == 'farmer') {
         res.redirect('/farmer/dashboard');
-    } else if (req.user.role == 'salesRep') {
-        res.redirect('/salesrepDashboard');
+    } else if (req.user.role == 'salesrep') {
+        res.redirect('/salesrep/dashboard');
     } else if (req.user.role == 'manager') {
         res.redirect('/manager/dashboard');
     } else {
