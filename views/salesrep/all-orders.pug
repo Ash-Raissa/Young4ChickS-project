@@ -4,7 +4,7 @@ block content
   .d-flex.justify-content-between.align-items-center.mb-4
     h2.mb-0 Requests Overview for #{currentUser.firstName} #{currentUser.lastName}
     // New Request Button triggers modal
-    button.btn.btn-primary(data-bs-toggle="modal", data-bs-target="#createRequestModal")
+    button.btn.btn-success(data-bs-toggle="modal", data-bs-target="#createRequestModal")
       i.fa.fa-plus.me-1
       | New Request
 
@@ -63,136 +63,120 @@ block content
 
 
   // Pending Requests Card
-  .card.mb-4
-    .card-header.text-warning.bg-light
-      h3.mb-0 Pending Requests
-    .card-body.p-0
-      table.table.table-striped.mb-0
-        thead
-          tr
-            th Order ID
-            th Farmer Name
-            th Number of Chicks
-            th Chick Type
-            th Chick Category
-            th Date
-            th Actions
-        tbody
-          if pendingRequests && pendingRequests.length
-            each req in pendingRequests
-              tr
-                td= req._id
-                td= req.farmerId ? req.farmerId.firstName + ' ' + req.farmerId.lastName : 'Unknown'
-                td= req.quantity
-                td= req.chickType
-                td= req.chickCategory
-                td= req.createdAt.toDateString()
-                td
-                  a.btn.btn-sm.btn-primary(href=`/salesrep/orders/${req._id}`)
-                    i.fa.fa-eye.me-1
-                    | View
-          else
+  .card.shadow.mb-4
+    .card-header
+      h3.text-white.mb-0 Pending Requests
+    .card-body
+      .table-responsive
+        table.table.table-striped.mb-0
+          thead
             tr
-              td(colspan="7") No pending requests.
+              th Order ID
+              th Farmer Name
+              th Number of Chicks
+              th Chick Type
+              th Chick Category
+              th Date
+          tbody
+            if pendingRequests && pendingRequests.length
+              each req in pendingRequests
+                tr
+                  td= req._id
+                  td= req.farmerId ? req.farmerId.firstName + ' ' + req.farmerId.lastName : 'Unknown'
+                  td= req.quantity
+                  td= req.chickType
+                  td= req.chickCategory
+                  td= moment(req.createdAt).format('DD-MM-YYYY')
+            else
+              tr
+                td(colspan="7") No pending requests.
 
   // Approved Requests Card
-  .card.mb-4
-    .card-header.text-success.bg-light
-      h3.mb-0 Approved Requests
-    .card-body.p-0
-      table.table.table-striped.mb-0
-        thead
-          tr
-            th Request ID
-            th Farmer Name
-            th Number of Chicks
-            th Chick Type
-            th Chick Category
-            th Date
-            th Actions
-        tbody
-          if approvedRequests && approvedRequests.length
-            each req in approvedRequests
-              tr
-                td= req._id
-                td= req.farmerId ? req.farmerId.firstName + ' ' + req.farmerId.lastName : 'Unknown'
-                td= req.quantity
-                td= req.chickType
-                td= req.chickCategory
-                td= req.createdAt.toDateString()
-                td
-                  a.btn.btn-sm.btn-primary(href=`/salesrep/requests/${req._id}`)
-                    i.fa.fa-eye.me-1
-                    | View
-          else
+  .card.shadow.mb-4
+    .card-header
+      h3.text-white.mb-0 Approved Requests
+    .card-body
+      .table-responsive
+        table.table.table-striped.mb-0
+          thead
             tr
-              td(colspan="7") No approved requests.
+              th Request ID
+              th Farmer Name
+              th Number of Chicks
+              th Chick Type
+              th Chick Category
+              th Date
+          tbody
+            if approvedRequests && approvedRequests.length
+              each req in approvedRequests
+                tr
+                  td= req._id
+                  td= req.farmerId ? req.farmerId.firstName + ' ' + req.farmerId.lastName : 'Unknown'
+                  td= req.quantity
+                  td= req.chickType
+                  td= req.chickCategory
+                  td= moment(req.createdAt).format('DD-MM-YYYY')
+            else
+              tr
+                td(colspan="7") No approved requests.
 
   // Dispatched Requests Card
-  .card.mb-4
-    .card-header.text-info.bg-light
-      h3.mb-0 Dispatched Requests
-    .card-body.p-0
-      table.table.table-striped.mb-0
-        thead
-          tr
-            th Request ID
-            th Farmer Name
-            th Number of Chicks
-            th Chick Type
-            th Chick Category
-            th Date
-            th Actions
-        tbody
-          if dispatchedRequests && dispatchedRequests.length
-            each req in dispatchedRequests
-              tr
-                td= req._id
-                td= req.farmerId ? req.farmerId.firstName + ' ' + req.farmerId.lastName : 'Unknown'
-                td= req.quantity
-                td= req.chickType
-                td= req.chickCategory
-                td= req.createdAt.toDateString()
-                td
-                  a.btn.btn-sm.btn-primary(href=`/salesrep/requests/${req._id}`)
-                    i.fa.fa-eye.me-1
-                    | View
-          else
+  .card.shadow.mb-4
+    .card-header
+      h3.text-white.mb-0 Dispatched Requests
+    .card-body
+      .table-responsive
+        table.table.table-striped.mb-0
+          thead
             tr
-              td(colspan="7") No dispatched requests.
+              th Request ID
+              th Farmer Name
+              th Number of Chicks
+              th Chick Type
+              th Chick Category
+              th Date
+          tbody
+            if dispatchedRequests && dispatchedRequests.length
+              each req in dispatchedRequests
+                tr
+                  td= req._id
+                  td= req.farmerId ? req.farmerId.firstName + ' ' + req.farmerId.lastName : 'Unknown'
+                  td= req.quantity
+                  td= req.chickType
+                  td= req.chickCategory
+                  td= moment(req.createdAt).format('DD-MM-YYYY')
+            else
+              tr
+                td(colspan="7") No dispatched requests.
 
   // Cancelled Requests Card
-  .card.mb-4
-    .card-header.text-danger.bg-light
-      h3.mb-0 Cancelled Requests
-    .card-body.p-0
-      table.table.table-striped.mb-0
-        thead
-          tr
-            th Request ID
-            th Farmer Name
-            th Number of Chicks
-            th Chick Type
-            th Chick Category
-            th Date
-            th Actions
-        tbody
-          if cancelledRequests && cancelledRequests.length
-            each req in cancelledRequests
-              tr
-                td= req._id
-                td= req.farmerId ? req.farmerId.firstName + ' ' + req.farmerId.lastName : 'Unknown'
-                td= req.quantity
-                td= req.chickType
-                td= req.chickCategory
-                td= req.createdAt.toDateString()
-                td
-                  a.btn.btn-sm.btn-primary(href=`/salesrep/requests/${req._id}`)
-                    i.fa.fa-eye.me-1
-                    | View
-          else
+  .card.shadow.mb-4
+    .card-header.text-danger
+      h3.text-white.mb-0 Cancelled Requests
+    .card-body
+      .table-responsive
+        table.table.table-striped.mb-0
+          thead
             tr
-              td(colspan="7") No cancelled requests.
+              th Request ID
+              th Farmer Name
+              th Number of Chicks
+              th Chick Type
+              th Chick Category
+              th Date
+          tbody
+            if cancelledRequests && cancelledRequests.length
+              each req in cancelledRequests
+                tr
+                  td= req._id
+                  td= req.farmerId ? req.farmerId.firstName + ' ' + req.farmerId.lastName : 'Unknown'
+                  td= req.quantity
+                  td= req.chickType
+                  td= req.chickCategory
+                  td= moment(req.createdAt).format('DD-MM-YYYY')
+            else
+              tr
+                td(colspan="7") No cancelled requests.
 
   script.
     document.addEventListener('DOMContentLoaded', () => {

@@ -7,8 +7,8 @@ block content
 
     // Pending Requests
     .card.shadow 
-      .card-header.bg-warning.text-dark
-        h5.card-title.mb-0 Pending Orders
+      .card-header
+        h5.text-white.card-title.mb-0 Pending Orders
       .card-body
         if pendingRequests && pendingRequests.length > 0
           .table-responsive
@@ -73,8 +73,8 @@ block content
 
     // Approved Requests
     .card.shadow.mt-4
-      .card-header.bg-success.text-white
-        h5.card-title.mb-0 Approved Orders
+      .card-header
+        h5.text-white.card-title.mb-0 Approved Orders
       .card-body
         if approvedRequests && approvedRequests.length > 0
           .table-responsive
@@ -112,8 +112,8 @@ block content
 
     // Dispatched Requests
     .card.shadow.mt-4
-      .card-header.bg-info.text-white
-        h5.card-title.mb-0 Dispatched Orders
+      .card-header
+        h5.text-white.card-title.mb-0 Dispatched Orders
       .card-body
         if dispatchedRequests && dispatchedRequests.length > 0
           .table-responsive
@@ -143,8 +143,8 @@ block content
 
     // Cancelled Requests
     .card.shadow.mt-4
-      .card-header.bg-danger.text-white
-        h5.card-title.mb-0 Cancelled Orders
+      .card-header
+        h5.text-white.card-title.mb-0 Cancelled Orders
       .card-body
         if cancelledRequests && cancelledRequests.length > 0
           .table-responsive

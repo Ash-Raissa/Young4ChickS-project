@@ -81,7 +81,19 @@ router.post('/requestForm', ensureAuthenticated, ensureFarmer, async (req, res) 
   try {
     const { farmerAge, farmerType, quantity, chickType, chickCategory, phoneNumber, address, dateRequested } = req.body;
 
-    const userId = req.user._id;
+    const fourMonthsAgo = new Date();
+    fourMonthsAgo.setMonth(fourMonthsAgo.getMonth() - 4);
+
+    // Check if a chick request exists within last 4 months
+    const recentRequest = await chickRequest.findOne({
+      user: req.user._id,
+      dateRequested: { $gte: fourMonthsAgo }
+    });
+
+    if (recentRequest) {
+      req.flash('error', 'You can only request chicks every 4 months.');
+      return res.redirect('/farmer/dashboard');
+    }
 
     // Create the chick request
     const newRequest = new chickRequest({
@@ -94,15 +106,15 @@ router.post('/requestForm', ensureAuthenticated, ensureFarmer, async (req, res) 
       totalPrice: quantity * 1650,
       phoneNumber,
       address,
-      dateRequested,
-      user: userId
+      dateRequested: dateRequested || new Date(),
+      user: req.user._id
     });
 
     await newRequest.save();
 
-    // Creates and sends a notification to the manager
+    // Notify manager
     await Notification.create({
-      user: userId,
+      user: req.user._id,
       message: `New chick request from ${req.user.firstName} ${req.user.lastName} (${quantity} ${chickType} ${chickCategory})`,
       type: 'info',
       forRole: 'manager',
@@ -117,7 +129,6 @@ router.post('/requestForm', ensureAuthenticated, ensureFarmer, async (req, res) 
     res.status(400).render('farmer/chickRequest');
   }
 });
-
 
 
 

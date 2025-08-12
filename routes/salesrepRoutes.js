@@ -6,54 +6,64 @@ const { ensureAuthenticated, ensureSalesRep } = require('../middleWare/authmiddl
 const Notification = require('../models/notification');
 
 
-// GET Dashboard (stats + notifications)
+
 router.get('/salesrep/dashboard', ensureAuthenticated, ensureSalesRep, async (req, res) => {
-    try {
-        const salesRepId = req.user._id;
-        const unitPrice = 1650;
+  try {
+    const salesRepId = req.user._id;
+    const unitPrice = 1650;
 
-        const totalSales = await chickOrder.countDocuments({ salesRep: salesRepId });
-        const pendingOrders = await chickOrder.countDocuments({ salesRep: salesRepId, status: 'pending' });
-        const dispatchedOrders = await chickOrder.countDocuments({ salesRep: salesRepId, status: 'dispatched' });
+    // Basic stats
+    const totalSales = await chickOrder.countDocuments({ salesRep: salesRepId });
+    const pendingOrders = await chickOrder.countDocuments({ salesRep: salesRepId, status: 'pending' });
+    const dispatchedOrders = await chickOrder.countDocuments({ salesRep: salesRepId, status: 'dispatched' });
 
-        const approvedOrders = await chickOrder.find({ salesRep: salesRepId, status: 'approved' });
-        const revenue = approvedOrders.reduce((sum, order) => sum + (order.quantity * unitPrice), 0);
+    const approvedOrders = await chickOrder.find({ salesRep: salesRepId, status: 'approved' });
+    const revenue = approvedOrders.reduce((sum, order) => sum + (order.quantity * unitPrice), 0);
 
-        // Fetch recent orders with populated farmer names
-        const orders = await chickOrder.find({ salesRep: salesRepId })
-            .populate('farmerId', 'firstName lastName')
-            .sort({ createdAt: -1 })
-            .limit(10);
+    // Fetch recent orders
+    const orders = await chickOrder.find({ salesRep: salesRepId })
+      .populate('farmerId', 'firstName lastName')
+      .sort({ createdAt: -1 })
+      .limit(10);
 
-        // Get unique farmer IDs from orders
-        const farmerIds = [...new Set(orders.map(o => o.farmerId._id.toString()))];
+    // Get farmers linked to this sales rep
+    const farmers = await User.find({ role: 'farmer' }).lean();
 
-        // Fetch farmers with contact info included
-        const farmers = await User.find({ _id: { $in: farmerIds } }, 'firstName lastName').lean();
+    // Calculate total purchases and last order
+    for (const farmer of farmers) {
+      
+      const farmerApprovedOrders = await chickOrder.find({
+        farmerId: farmer._id,
+        salesRep: salesRepId,
+        status: { $in: ['approved', 'dispatched'] }
+      });
 
+      farmer.totalPurchases = farmerApprovedOrders.reduce((sum, order) => sum + order.quantity, 0);
 
-        // Add lastOrder date for each farmer
-        for (const farmer of farmers) {
-            const lastOrder = await chickOrder.findOne({ farmerId: farmer._id }).sort({ createdAt: -1 });
-            farmer.lastOrder = lastOrder ? lastOrder.createdAt : null;
-        }
+      const lastOrder = await chickOrder.findOne({
+        farmerId: farmer._id,
+        salesRep: salesRepId
+      }).sort({ createdAt: -1 });
 
-        res.render('salesrep/dashboard', {
-            currentUser: req.user,
-            totalSales,
-            pendingOrders,
-            dispatchedOrders,
-            revenue,
-            orders,
-            farmers,
-        });
-    } catch (err) {
-        console.error(err);
-        req.flash('error', 'Failed to load dashboard');
-        res.redirect('/');
+      farmer.lastOrder = lastOrder ? lastOrder.createdAt : null;
     }
-});
 
+    res.render('salesrep/dashboard', {
+      currentUser: req.user,
+      totalSales,
+      pendingOrders,
+      dispatchedOrders,
+      revenue,
+      orders,
+      farmers,
+    });
+
+  } catch (err) {
+    console.error(err);
+    req.flash('error', 'Failed to load dashboard');
+    res.redirect('/');
+  }
+});
 
 // GET New Request form
 router.get('/salesrep/new-order', ensureAuthenticated, ensureSalesRep, async (req, res) => {
@@ -105,14 +115,15 @@ router.post('/salesrep/new-order', ensureAuthenticated, ensureSalesRep, async (r
 
         await newOrder.save();
 
-        // Send notification to manager
+        const salesRepName = `${req.user.firstName || ''} ${req.user.lastName || ''}`;
+
         const notification = new Notification({
-            message: `New chick order from Sales Rep: ${req.user.name}`,
+            message: `New chick order from Sales Rep: ${salesRepName}`,
             type: 'info',
             user: req.user._id, // sales rep ID
-            forRole: 'manager', // intended recipient role
-            link: '/manager/salesrepOrders' // manager's orders page
+            forRole: 'manager',
         });
+
 
         await notification.save();
 

@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const chickRequestSchema = new  mongoose.Schema({
+const chickRequestSchema = new mongoose.Schema({
   salesRep: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
@@ -14,15 +14,19 @@ const chickRequestSchema = new  mongoose.Schema({
   farmerType: {
     type: String,
     enum: ['starter', 'returning'],
-    
+
+  },
+  unitPrice: {
+    type: Number,
+    default: 1650
   },
   address: {
     type: String
-  
+
   },
   phoneNumber: {
     type: String
-    
+
   },
   farmerAge: {
     type: Number,
@@ -32,12 +36,12 @@ const chickRequestSchema = new  mongoose.Schema({
   chickCategory: {
     type: String,
     enum: ['exotic', 'local'],
-    
+
   },
   chickType: {
     type: String,
     enum: ['broiler', 'layer'],
-    
+
   },
   quantity: {
     type: Number,
@@ -63,4 +67,4 @@ const chickRequestSchema = new  mongoose.Schema({
 
 
 
-module.exports = mongoose.model('chickOrder', chickRequestSchema );
+module.exports = mongoose.model('chickOrder', chickRequestSchema);

@@ -289,7 +289,7 @@ router.get('/manager/orders', ensureAuthenticated, ensureManager, async (req, re
       .populate('salesRep', 'firstName lastName email')
       .sort({ dispatchedDate: -1 });
 
-    const cancelledRequests = await chickOrder.find({ status: 'cancelled' })
+    const cancelledRequests = await chickOrder.find({ status: 'rejected' })
       .populate('farmerId', 'firstName lastName phoneNumber')
       .populate('salesRep', 'firstName lastName email')
       .sort({ canceledDate: -1 });

@@ -21,7 +21,7 @@ block content
       .stats-card
         .card-body
           h5.card-title Revenue Generated
-          p.card-text UGX #{revenue || 0}
+          p.card-text UGX #{revenue ? revenue.toLocaleString() : 0}
 
     // Orders Card
     .card.mb-4
@@ -48,7 +48,17 @@ block content
                   td= order.chickType
                   td= order.chickCategory
                   td= order.quantity
-                  td= order.status
+                  td
+                    if order.status === 'pending'
+                      span.badge.bg-warning.text-dark Pending
+                    else if order.status === 'approved'
+                      span.badge.bg-info Approved
+                    else if order.status === 'dispatched'
+                      span.badge.bg-success Dispatched
+                    else if order.status === 'cancelled'
+                      span.badge.bg-danger Cancelled
+                    else
+                      span.badge.bg-secondary #{order.status}
                   td= moment(order.createdAt).format('DD-MM-YYYY')
             else
               tr
@@ -66,7 +76,6 @@ block content
               th Farmer Name
               th Total Purchases
               th Last Order
-              
           tbody
             if farmers && farmers.length
               each farmer in farmers
@@ -76,4 +85,4 @@ block content
                   td= farmer.lastOrder ? moment(farmer.lastOrder).format('DD-MM-YYYY') : 'N/A'
             else
               tr
-                td(colspan="5") No customers found.
+                td(colspan="3") No customers found.

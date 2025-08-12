@@ -35,17 +35,17 @@ block content
     // Last Feed Order + Eligibility Info Card
     .mb-4.card.shadow-sm
       .card-header
-        h5.text-white.mb-0 Feed Order Info
+        h5.text-white.mb-0 Chicks Request Info
       .card-body
-        h6.card-subtitle.mb-2.text-muted Last Feed Order Date
-        p= lastOrderDate ? moment(lastOrderDate).format('DD-MM-YYYY') : 'No orders yet'
+        h6.card-subtitle.mb-2.text-muted Last Chicks Request Date
+        p= lastRequestDate ? moment(lastRequestDate).format('DD-MM-YYYY') : 'No chick request yet'
         hr
         if nextEligibilityDate
           h6.card-subtitle.mb-2.text-muted Eligibility
-          p.text-muted.mb-0 Next eligible for feed on: #{moment(nextEligibilityDate).format('DD-MM-YYYY')}
+          p.text-muted.mb-0 Next eligible for chicks on: #{moment(nextEligibilityDate).format('DD-MM-YYYY')}
         else
           h6.card-subtitle.mb-2.text-muted Eligibility
-          p.text-muted.mb-0 No feed orders yet.
+          p.text-muted.mb-0 No chick request yet.
 
     // Chick Request Status Card
     .mb-4.card.shadow-sm
