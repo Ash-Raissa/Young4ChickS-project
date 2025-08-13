@@ -6,49 +6,44 @@ const User = require('../models/User');
 const { ensureAuthenticated, ensureFarmer } = require('../middleWare/authmiddleware');
 const Notification = require('../models/notification');
 
+
 router.get('/farmer/dashboard', ensureAuthenticated, ensureFarmer, async (req, res) => {
   try {
     const userId = req.user._id;
 
-    //Stats cards
+    // Stats
     const totalOrders = await chickRequest.countDocuments({ user: userId });
     const pendingOrders = await chickRequest.countDocuments({ user: userId, status: 'pending' });
     const approvedOrders = await chickRequest.countDocuments({ user: userId, status: 'approved' });
 
-    const lastApprovedFeedOrder = await feedRequest
+    // Last approved chick request for eligibility
+    const lastChickRequest = await chickRequest
       .findOne({ user: userId, status: 'approved' })
       .sort({ dateRequested: -1 });
 
-    const feedBalance = lastApprovedFeedOrder ? lastApprovedFeedOrder.quantity : 0;
-    const lastOrderDate = lastApprovedFeedOrder ? lastApprovedFeedOrder.dateRequested : null;
-    const notifications = await Notification.find({ user: userId })
-      .sort({ createdAt: -1 })
-      .lean();
-
+    const lastRequestDate = lastChickRequest ? lastChickRequest.dateRequested : null;
 
     let nextEligibilityDate = null;
-    if (lastOrderDate) {
-      const date = new Date(lastOrderDate);
-      date.setMonth(date.getMonth() + 4);
-      nextEligibilityDate = date;
+    if (lastRequestDate) {
+      nextEligibilityDate = new Date(lastRequestDate);
+      nextEligibilityDate.setMonth(nextEligibilityDate.getMonth() + 4);
     }
 
-    // Chick Requests & Feed Orders
-    const chickRequests = await chickRequest.find({ user: userId })
-      .sort({ requestDate: -1 })
-      .lean();
+    // Chick requests & feed orders history
+    const chickRequests = await chickRequest.find({ user: userId }).sort({ dateRequested: -1 }).lean();
+    const feedOrders = await feedRequest.find({ user: userId }).sort({ dateRequested: -1 }).lean();
 
-    const feedOrders = await feedRequest.find({ user: userId })
-      .sort({ dateRequested: -1 })
-      .lean();
+    // Notifications
+    const notifications = await Notification.find({ user: userId }).sort({ createdAt: -1 }).lean();
 
+    // Render dashboard
     res.render('farmer/dashboard', {
       title: 'Farmer Dashboard',
       currentUser: req.user,
       totalOrders,
       pendingOrders,
       approvedOrders,
-      feedBalance,
+      lastRequestDate,
       nextEligibilityDate,
       chickRequests,
       feedOrders,
@@ -57,9 +52,12 @@ router.get('/farmer/dashboard', ensureAuthenticated, ensureFarmer, async (req, r
 
   } catch (err) {
     console.error('Dashboard error:', err);
-    res.status(500).send('Error loading dashboard');
+    req.flash('error', 'Error loading dashboard');
+    res.redirect('/');
   }
 });
+
+
 
 
 
@@ -178,11 +176,10 @@ router.post('/feed-order', ensureAuthenticated, ensureFarmer, async (req, res) =
     await order.save();
 
     // Create notification for manager
-    const farmerName = `${req.user.firstName || ''} ${req.user.lastName || ''}`.trim() || 'Unknown Farmer';
 
     await Notification.create({
       user: req.user._id,
-      message: `New feed request from ${farmerName} (${quantity} bags of ${feedType})`,
+      message: `New feed request from ${req.user.firstName} ${req.user.lastName} (${quantity} bags of ${feedType})`,
       type: 'info',
       forRole: 'manager',
       createdAt: new Date()
