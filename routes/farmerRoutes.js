@@ -7,16 +7,15 @@ const { ensureAuthenticated, ensureFarmer } = require('../middleWare/authmiddlew
 const Notification = require('../models/notification');
 
 
+//FARMER DASHBOARD ROUTE
 router.get('/farmer/dashboard', ensureAuthenticated, ensureFarmer, async (req, res) => {
   try {
     const userId = req.user._id;
 
-    // Chick request stats
     const totalOrders = await chickRequest.countDocuments({ user: userId });
     const pendingOrders = await chickRequest.countDocuments({ user: userId, status: 'pending' });
     const approvedOrders = await chickRequest.countDocuments({ user: userId, status: 'approved' });
 
-    // Last approved chick request for eligibility
     const lastChickRequest = await chickRequest
       .findOne({ user: userId })
       .sort({ dateRequested: -1 });
@@ -29,7 +28,6 @@ router.get('/farmer/dashboard', ensureAuthenticated, ensureFarmer, async (req, r
       nextEligibilityDate.setMonth(nextEligibilityDate.getMonth() + 4);
     }
 
-    // Fetch all chick requests & feed orders
     const chickRequests = await chickRequest
       .find({ user: userId })
       .sort({ dateRequested: -1 })
@@ -40,7 +38,6 @@ router.get('/farmer/dashboard', ensureAuthenticated, ensureFarmer, async (req, r
       .sort({ dateRequested: -1 })
       .lean();
 
-    // Fetch notifications
     const notifications = await Notification
       .find({ user: userId })
       .sort({ createdAt: -1 })
@@ -68,8 +65,8 @@ router.get('/farmer/dashboard', ensureAuthenticated, ensureFarmer, async (req, r
 
 
 
-// Route for requesting chicks
-
+// ROUTE FOR REQUESTING CHICKS
+//Get Chick Request Form
 router.get('/requestForm', ensureAuthenticated, ensureFarmer, async (req, res) => {
   try {
     const requests = await chickRequest.find({ user: req.session.user._id });
@@ -82,6 +79,7 @@ router.get('/requestForm', ensureAuthenticated, ensureFarmer, async (req, res) =
 
 });
 
+//Submit the Chick Request Form
 router.post('/requestForm', ensureAuthenticated, ensureFarmer, async (req, res) => {
   try {
     const { farmerAge, farmerType, quantity, chickType, chickCategory, phoneNumber, address, dateRequested } = req.body;
@@ -89,7 +87,6 @@ router.post('/requestForm', ensureAuthenticated, ensureFarmer, async (req, res) 
     const fourMonthsAgo = new Date();
     fourMonthsAgo.setMonth(fourMonthsAgo.getMonth() - 4);
 
-    // Check if a chick request exists within last 4 months
     const recentRequest = await chickRequest.findOne({
       user: req.user._id,
       dateRequested: { $gte: fourMonthsAgo }
@@ -100,7 +97,6 @@ router.post('/requestForm', ensureAuthenticated, ensureFarmer, async (req, res) 
       return res.redirect('/farmer/dashboard');
     }
 
-    // Create the chick request
     const newRequest = new chickRequest({
       farmerAge,
       farmerType,
@@ -117,7 +113,6 @@ router.post('/requestForm', ensureAuthenticated, ensureFarmer, async (req, res) 
 
     await newRequest.save();
 
-    // Notify manager
     await Notification.create({
       user: req.user._id,
       message: `New chick request from ${req.user.firstName} ${req.user.lastName} (${quantity} ${chickType} ${chickCategory})`,
@@ -137,9 +132,8 @@ router.post('/requestForm', ensureAuthenticated, ensureFarmer, async (req, res) 
 
 
 
-// Route for Feed Order
-
-// GET feed order form
+// ROUTE FOR FEED ORDER
+// Get feed order form
 router.get('/feed-order', ensureAuthenticated, ensureFarmer, async (req, res) => {
   try {
     res.render('farmer/feedOrder');
@@ -150,7 +144,7 @@ router.get('/feed-order', ensureAuthenticated, ensureFarmer, async (req, res) =>
   }
 });
 
-// POST feed order form submission
+//Submit Feed Order Form 
 router.post('/feed-order', ensureAuthenticated, ensureFarmer, async (req, res) => {
   try {
     const { feedType, quantity } = req.body;
@@ -167,7 +161,6 @@ router.post('/feed-order', ensureAuthenticated, ensureFarmer, async (req, res) =
 
     await order.save();
 
-    // Create notification for manager
     await Notification.create({
       user: req.user._id,
       message: `New feed request from ${req.user.firstName} ${req.user.lastName} (${quantity} bags of ${feedType})`,
@@ -187,7 +180,7 @@ router.post('/feed-order', ensureAuthenticated, ensureFarmer, async (req, res) =
 });
 
 
-// GET Farmer Profile
+// Get Farmer Profile
 router.get('/farmer/profile', ensureAuthenticated, ensureFarmer, (req, res) => {
   try {
     res.render('farmer/profile', {
@@ -199,14 +192,6 @@ router.get('/farmer/profile', ensureAuthenticated, ensureFarmer, (req, res) => {
     res.status(500).send('Error loading profile');
   }
 });
-
-
-
-
-
-
-
-
 
 
 module.exports = router;

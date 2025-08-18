@@ -100,9 +100,6 @@ select {
   box-shadow: 0 0 0 0.15rem rgba(4, 63, 18, 0.25);
 
 }
-/* .form-control::placeholder {
-  color: black;
-} */
 
 .form-check-label,
 .form-check a {
@@ -133,8 +130,3 @@ select {
   background-color: #fff;
   color: #e67e22;
 }
-
-
-
-
-

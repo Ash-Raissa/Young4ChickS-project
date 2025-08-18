@@ -6,28 +6,24 @@ const { ensureAuthenticated, ensureSalesRep } = require('../middleWare/authmiddl
 const Notification = require('../models/notification');
 
 
-
+//SALES REP DASHBOARD ROUTE
 router.get('/salesrep/dashboard', ensureAuthenticated, ensureSalesRep, async (req, res) => {
   try {
     const salesRepId = req.user._id;
     const unitPrice = 1650;
 
-    // Basic stats
     const totalSales = await chickOrder.countDocuments({ salesRep: salesRepId });
     const pendingOrders = await chickOrder.countDocuments({ salesRep: salesRepId, status: 'pending' });
     const dispatchedOrders = await chickOrder.countDocuments({ salesRep: salesRepId, status: 'dispatched' });
 
-    // Revenue = only from dispatched orders
     const dispatchedOrdersDocs = await chickOrder.find({ salesRep: salesRepId, status: 'dispatched' });
     const revenue = dispatchedOrdersDocs.reduce((sum, order) => sum + (order.quantity * unitPrice), 0);
 
-    // Recent orders
     const orders = await chickOrder.find({ salesRep: salesRepId })
       .populate('farmerId', 'firstName lastName')
       .sort({ createdAt: -1 })
       .limit(5);
 
-    // Farmers linked to this sales rep
     const farmers = await User.find({ role: 'farmer' }).lean();
 
     for (const farmer of farmers) {
@@ -64,10 +60,10 @@ router.get('/salesrep/dashboard', ensureAuthenticated, ensureSalesRep, async (re
   }
 });
 
-// GET New Request form
+// GET REQUEST FORM
 router.get('/salesrep/new-order', ensureAuthenticated, ensureSalesRep, async (req, res) => {
     try {
-        const farmers = await User.find({ role: 'farmer' }); // only registered farmers
+        const farmers = await User.find({ role: 'farmer' });
         res.render('salesrep/all-orders', { user: req.user, farmers });
     } catch (err) {
         console.error(err);
@@ -76,7 +72,7 @@ router.get('/salesrep/new-order', ensureAuthenticated, ensureSalesRep, async (re
     }
 });
 
-// POST: Sales Rep requests chicks for a farmer
+// SUBMIT SALES REP REQUEST
 router.post('/salesrep/new-order', ensureAuthenticated, ensureSalesRep, async (req, res) => {
     try {
         const {
@@ -97,7 +93,6 @@ router.post('/salesrep/new-order', ensureAuthenticated, ensureSalesRep, async (r
             return res.redirect('/salesrep/orders');
         }
 
-        // Save the new chick order
         const newOrder = new chickOrder({
             salesRep: req.user._id,
             farmerId,
@@ -119,7 +114,7 @@ router.post('/salesrep/new-order', ensureAuthenticated, ensureSalesRep, async (r
         const notification = new Notification({
             message: `New chick order from Sales Rep: ${salesRepName}`,
             type: 'info',
-            user: req.user._id, // sales rep ID
+            user: req.user._id,
             forRole: 'manager',
         });
 
@@ -136,7 +131,7 @@ router.post('/salesrep/new-order', ensureAuthenticated, ensureSalesRep, async (r
 });
 
 
-// GET Orders for salesrep, grouped by status
+// GET ORDERS FOR SALES REP GROUPED BY STATUS
 router.get('/salesrep/orders', ensureAuthenticated, ensureSalesRep, async (req, res) => {
     try {
         const salesRepId = req.user._id;

@@ -21,12 +21,12 @@ html(lang="en")
               label(for="email") 
                 i.fa-solid.fa-user.fa-xs.me-2
                 | Email Address
-              input#email.form-control(type="email", name="email", required)
+              input#email.form-control(type="email", name="email")
             .mb-3
               label(for="password") 
                 i.fa-solid.fa-lock.fa-xs.me-2
                 | Password
-              input#password.form-control(type="password", name="password", required, minlength="6")
+              input#password.form-control(type="password", name="password", minlength="6")
             .mb-3.form-check
               input#rememberMe.form-check-input(type="checkbox", name="remember_me")
               label.form-check-label(for="rememberMe") Remember me

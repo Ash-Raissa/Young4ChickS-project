@@ -9,11 +9,11 @@ const FeedStock = require('../models/feedStockModel');
 const chickOrder = require('../models/OrderModel');
 
 
-// Manager Dashboard Route
+// MANAGER DASHBOARD ROUTE
 router.get('/manager/dashboard', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
         const success = req.flash('success');
-        // Fetch all dashboard data
+
         const pendingOrders = await chickRequest.countDocuments({ status: 'pending' });
         const approvedOrders = await chickRequest.countDocuments({ status: 'approved' });
         const dispatchedOrders = await chickRequest.countDocuments({ status: 'dispatched' });
@@ -22,10 +22,10 @@ router.get('/manager/dashboard', ensureAuthenticated, ensureManager, async (req,
 
         const stock = await ChicksStock.find();
         const feedStock = await FeedStock.find();
-        const feedOrders = await FeedOrder.find().sort({ dateRequested: -1 }).limit(5).populate('user', 'firstName')
+        const feedOrders = await FeedOrder.find().sort({ dateRequested: -1 })
+            .limit(5).populate('user', 'firstName')
         const recentRequests = await chickRequest.find().sort({ dateRequest: -1 })
-            .limit(5)
-            .populate('user', 'firstName')
+            .limit(5).populate('user', 'firstName')
 
         const chickSales = await chickRequest.aggregate([
             { $match: { status: { $in: ['dispatched', 'approved'] } } },
@@ -37,7 +37,6 @@ router.get('/manager/dashboard', ensureAuthenticated, ensureManager, async (req,
                 }
             }
         ]);
-
         const feedSales = feedOrders.reduce((total, order) => total + order.amountPaid, 0);
         const totalRevenue = feedSales + (chickSales.length > 0 ? chickSales[0].totalChickSales : 0);
 
@@ -67,7 +66,7 @@ router.get('/manager/dashboard', ensureAuthenticated, ensureManager, async (req,
 });
 
 
-//Get list of farmers in the database(farmers page)
+//GET LIST OF FARMERS IN THE DATABASE
 router.get('/farmerList', async (req, res) => {
     try {
         const farmers = await User.find({ role: 'farmer' }).sort({ $natural: -1 });
@@ -80,7 +79,7 @@ router.get('/farmerList', async (req, res) => {
 });
 
 
-// Updating users(farmers)
+// UPDATING A USER(farmer)
 router.get('/updatefarmer/:id', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
         const updateFarmer = await User.findOne({ _id: req.params.id })
@@ -102,7 +101,7 @@ router.post('/updatefarmer', ensureAuthenticated, ensureManager, async (req, res
 });
 
 
-//Deleting Users (farmers)
+//DELETING A USER (farmer)
 router.post('/deletefarmer', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
         await User.deleteOne({ _id: req.body.id })
@@ -114,7 +113,7 @@ router.post('/deletefarmer', ensureAuthenticated, ensureManager, async (req, res
 
 
 
-//Add New Chick Stock 
+//ADDING CHICK STOCK
 router.get('/manager/add-stock', (req, res) => {
     res.render('manager/stock');
 });
@@ -134,7 +133,7 @@ router.post('/manager/add-stock', ensureAuthenticated, ensureManager, async (req
 
 
 
-//Add feed stock
+//ADDING FEED STOCK
 router.get('/manager/add-feed', (req, res) => {
     res.render('manager/stock');
 });
@@ -153,19 +152,17 @@ router.post('/manager/add-feed', ensureAuthenticated, ensureManager, async (req,
 });
 
 
-//View both StockLists (in the stock page)
+//GET CHICK STOCK AND FEED STOCK LIST
 router.get('/manager/stock', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
         const chickStock = await ChicksStock.find();
         const feedStock = await FeedStock.find();
 
-        // Total chick stock
         const totalChickStock = await ChicksStock.aggregate([
             { $group: { _id: null, total: { $sum: "$quantity" } } }
         ]);
         const totalChickCount = totalChickStock.length > 0 ? totalChickStock[0].total : 0;
 
-        // Total feed stock
         const totalFeedStock = await FeedStock.aggregate([
             { $group: { _id: null, total: { $sum: "$quantity" } } }
         ]);
@@ -184,7 +181,7 @@ router.get('/manager/stock', ensureAuthenticated, ensureManager, async (req, res
     }
 });
 
-//View and Update Chick Stock
+//VIEW AND UPDATE CHICK STOCK 
 router.get('/stock/:id', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
         const stock = await ChicksStock.findById(req.params.id);
@@ -212,7 +209,6 @@ router.post('/stock/:id', ensureAuthenticated, ensureManager, async (req, res) =
 
 
 // Delete chick stock
-
 router.post('/manager/stock/delete/:id', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
         await ChicksStock.findByIdAndDelete(req.params.id);
@@ -225,7 +221,7 @@ router.post('/manager/stock/delete/:id', ensureAuthenticated, ensureManager, asy
     }
 });
 
-//
+
 // Get Feed Stock List
 router.get('/feed-stock', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
@@ -240,7 +236,7 @@ router.get('/feed-stock', ensureAuthenticated, ensureManager, async (req, res) =
 });
 
 
-//View and Update Feed stock ensureAuthenticated, ensureManager
+//VIEW AND UPDATE FEED STOCK 
 router.get('/feed-stock/:id', async (req, res) => {
     try {
         const feed = await FeedStock.findById(req.params.id);
@@ -252,6 +248,7 @@ router.get('/feed-stock/:id', async (req, res) => {
     }
 });
 
+//Update(edit) feed stock
 router.post('/feed-stock/:id', ensureAuthenticated, ensureManager, async (req, res) => {
     try {
         const { type, quantity, stockDate } = req.body;
@@ -285,51 +282,45 @@ router.post('/manager/feed-stock/delete/:id', ensureAuthenticated, ensureManager
 
 //REVENUE
 router.get('/manager/revenue', ensureAuthenticated, ensureManager, async (req, res) => {
-  try {
-    const chickUnitPrice = 1650;
-    const feedUnitPrice = 50000;
+    try {
+        const chickUnitPrice = 1650;
+        const feedUnitPrice = 50000;
 
-    // Get chick sales
-    const chickSales = await chickRequest.find({
-      status: { $in: ['approved', 'dispatched'] }
-    }).populate('user', 'firstName lastName');
+        const chickSales = await chickRequest.find({
+            status: { $in: ['approved', 'dispatched'] }
+        }).populate('user', 'firstName lastName');
 
-    // Get feed sales
-    const feedSales = await FeedOrder.find({
-      status: { $in: ['approved', 'dispatched'] }
-    }).populate('user', 'firstName lastName');
+        const feedSales = await FeedOrder.find({
+            status: { $in: ['approved', 'dispatched'] }
+        }).populate('user', 'firstName lastName');
 
-    // Get sales rep orders (approved or dispatched)
-    const salesRepOrders = await chickOrder.find({
-      status: { $in: ['approved', 'dispatched'] }
-    })
-      .populate('salesRep', 'firstName lastName')
-      .populate('farmerId', 'firstName lastName');
+        const salesRepOrders = await chickOrder.find({
+            status: { $in: ['approved', 'dispatched'] }
+        })
+            .populate('salesRep', 'firstName lastName')
+            .populate('farmerId', 'firstName lastName');
 
-    // Calculate total revenue from chicks and feed
-    const chickRevenue = chickSales.reduce((sum, order) => sum + (order.quantity * chickUnitPrice), 0);
-    const feedRevenue = feedSales.reduce((sum, order) => sum + (order.quantity * feedUnitPrice), 0);
-    const totalRevenue = chickRevenue + feedRevenue;
+        const chickRevenue = chickSales.reduce((sum, order) => sum + (order.quantity * chickUnitPrice), 0);
+        const feedRevenue = feedSales.reduce((sum, order) => sum + (order.quantity * feedUnitPrice), 0);
+        const totalRevenue = chickRevenue + feedRevenue;
 
-    // Calculate sales rep revenue
-    const salesRepRevenue = salesRepOrders.reduce((sum, order) => sum + (order.quantity * chickUnitPrice), 0);
+        const salesRepRevenue = salesRepOrders.reduce((sum, order) => sum + (order.quantity * chickUnitPrice), 0);
 
-    res.render('manager/revenue', {
-      user: req.user,
-      totalRevenue,
-      salesRepRevenue,
-      chickSales,
-      feedSales,
-      salesRepOrders
-    });
+        res.render('manager/revenue', {
+            user: req.user,
+            totalRevenue,
+            salesRepRevenue,
+            chickSales,
+            feedSales,
+            salesRepOrders
+        });
 
-  } catch (err) {
-    console.error('Error fetching revenue data:', err);
-    req.flash('error', 'Could not load revenue data.');
-    res.redirect('/manager/dashboard');
-  }
+    } catch (err) {
+        console.error('Error fetching revenue data:', err);
+        req.flash('error', 'Could not load revenue data.');
+        res.redirect('/manager/dashboard');
+    }
 });
-
 
 
 module.exports = router;

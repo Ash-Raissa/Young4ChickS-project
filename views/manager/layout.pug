@@ -29,7 +29,7 @@ html(lang="en")
         setTimeout(() => {
           document.querySelectorAll('.alert').forEach(alert => {
             const bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
-            bsAlert.close(); // This triggers Bootstrap’s fade and remove
+            bsAlert.close(); 
           });
         }, 5000);
 

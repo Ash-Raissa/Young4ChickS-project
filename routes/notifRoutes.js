@@ -8,7 +8,7 @@ const {ensureAuthenticated} = require('../middleWare/authmiddleware');
 router.get('/notifications', ensureAuthenticated, async (req, res) => { 
   try {
     let filter = {};
-    const role = req.user.role; // 'manager', 'farmer', 'salesrep'
+    const role = req.user.role; 
 
     if (role === 'manager') {
       filter = { forRole: 'manager' };

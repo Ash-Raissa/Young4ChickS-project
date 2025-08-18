@@ -54,10 +54,10 @@ app.use(
     saveUninitialized: false,
     store: MongoStore.create({
       mongoUrl: process.env.DATABASE,
-      ttl: 60 * 60 * 24, // 1 day
+      ttl: 60 * 60 * 24, 
     }),
     cookie: {
-      maxAge: 1000 * 60 * 60 * 24, // 1 day in ms
+      maxAge: 1000 * 60 * 60 * 24, 
     },
   })
 );

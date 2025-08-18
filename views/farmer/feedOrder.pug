@@ -63,7 +63,7 @@ html(lang="en")
       });
 
       form.addEventListener('submit', (e) => {
-        clientErrorMsg.textContent = ''; // clear previous errors
+        clientErrorMsg.textContent = ''; 
 
         const feedType = feedTypeSelect.value;
         const quantity = Number(quantityInput.value);
@@ -76,7 +76,7 @@ html(lang="en")
         }
 
         if (error) {
-          e.preventDefault(); // block submission
+          e.preventDefault(); 
           clientErrorMsg.textContent = error;
         }
       });

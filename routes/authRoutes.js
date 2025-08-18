@@ -5,7 +5,7 @@ const passport = require('passport');
 const User = require('../models/User');
 const { ensureAuthenticated } = require('../middleWare/authmiddleware');
 
-// SignUp route
+// SIGNUP ROUTE
 
 router.get('/signup', (req, res) => {
     res.render('signUp')
@@ -31,14 +31,14 @@ router.post('/signup', async (req, res) => {
 });
 
 
-//Login Route
+//LOGIN ROUTE
 router.get('/login', (req, res) => {
     res.render('login');
 });
 
 router.post('/login', passport.authenticate('local', {
     failureRedirect: '/login',
-    failureFlash: true // this is good for error messages
+    failureFlash: true 
 }), (req, res) => {
     req.session.user = req.user;
 
@@ -57,7 +57,7 @@ router.post('/login', passport.authenticate('local', {
 
 
 
-//Logout Route
+//LOGOUT ROUTE
 
 router.get('/logout', (req, res) => {
     if (req.session) {

@@ -33,7 +33,7 @@ body,tbody {
 
 /* Main Content Area */
 .main-content {
-  margin-left: 200px; /* Same as sidebar width */
+  margin-left: 200px; 
   padding: 20px;
   min-height: 100vh;
 }
@@ -197,17 +197,16 @@ button.btn-primary:hover {
 }
 
 .notification-unread {
-  background-color: #e6f7ff; /* light blue */
+  background-color: #e6f7ff; 
   font-weight: 600;
 }
 
 .notification-unread {
   font-weight: 600;
-  /* background-color: white;  optional */
 }
 
 .notification-read {
-  color: black; /* fallback, but overridden by text-dark class */
+  color: black;
   font-weight: normal;
 }
 
@@ -254,13 +253,3 @@ select {
   box-shadow: 0 0 0 0.15rem rgba(4, 63, 18, 0.25);
 
 }
-
-
-
-
-
-
-
-
-
-

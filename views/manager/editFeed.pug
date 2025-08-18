@@ -28,7 +28,7 @@ block content
           input#stockDate.form-control(
             type='date',
             name='stockDate',
-            value=feed.stockDate ? feed.stockDate.toISOString().substring(0, 10) : ''
+            value=feed.stockDate ? moment(feed.stockDate).format('DD-MM-YYYY') : ''
           )
 
         button#submitBtn.btn.btn-success.btn-block.mt-3(type="submit") Update
