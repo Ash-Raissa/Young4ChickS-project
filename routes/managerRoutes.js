@@ -22,7 +22,7 @@ router.get('/manager/dashboard', ensureAuthenticated, ensureManager, async (req,
 
         const stock = await ChicksStock.find();
         const feedStock = await FeedStock.find();
-        const feedOrders = await FeedOrder.find().sort({ dateRequested: -1 }).limit(10).populate('user', 'firstName')
+        const feedOrders = await FeedOrder.find().sort({ dateRequested: -1 }).limit(5).populate('user', 'firstName')
         const recentRequests = await chickRequest.find().sort({ dateRequest: -1 })
             .limit(5)
             .populate('user', 'firstName')
@@ -39,7 +39,6 @@ router.get('/manager/dashboard', ensureAuthenticated, ensureManager, async (req,
         ]);
 
         const feedSales = feedOrders.reduce((total, order) => total + order.amountPaid, 0);
-        const totalAmountDue = feedOrders.reduce((total, order) => total + order.unitPrice, 0);
         const totalRevenue = feedSales + (chickSales.length > 0 ? chickSales[0].totalChickSales : 0);
 
         res.render('manager/dashboard', {
@@ -55,7 +54,6 @@ router.get('/manager/dashboard', ensureAuthenticated, ensureManager, async (req,
             feedStock,
             feedOrders,
             totalRevenue,
-            totalAmountDue,
             feedSales,
             chickSales: chickSales[0] || { totalQuantity: 0, totalChickSales: 0 },
             success
@@ -285,77 +283,7 @@ router.post('/manager/feed-stock/delete/:id', ensureAuthenticated, ensureManager
 });
 
 
-
-//Revenue
-// router.get('/manager/revenue', ensureAuthenticated, ensureManager, async (req, res) => {
-//     try {
-//         // Chick sales: approved or dispatched
-//         const chickSales = await chickRequest.find({
-//             status: { $in: ['approved', 'dispatched'] }
-//         }).populate('user');
-
-//         const totalChickRevenue = chickSales.reduce((sum, req) => {
-//             return sum + (req.totalPrice || (req.quantity * req.unitPrice));
-//         }, 0);
-
-//         // Feed sales: approved or dispatched
-//         const feedSales = await FeedOrder.find({
-//             status: { $in: ['approved', 'dispatched'] }
-//         }).populate('user');
-
-//         const totalFeedRevenue = feedSales.reduce((sum, order) => {
-//             return sum + (order.amountPaid || (order.quantity * (order.unitPrice || 0)));
-//         }, 0);
-
-//         //  Total revenue = chick + feed
-//         const totalRevenue = totalChickRevenue + totalFeedRevenue;
-
-//         //  Render page with both tables
-//         res.render('manager/revenue', {
-//             chickSales: chickSales || [],
-//             feedSales: feedSales || [],
-//             totalChickRevenue,
-//             totalFeedRevenue,
-//             totalRevenue
-//         });
-
-//     } catch (err) {
-//         console.error('Revenue Error:', err);
-//         req.flash('error', 'Unable to load revenue report.');
-//         res.redirect('/manager/dashboard');
-//     }
-// });
-
-// // // Manager view: Calculate total revenue from all sales rep orders
-// router.get('/salesrep/revenue', ensureAuthenticated, ensureManager, async (req, res) => {
-//     try {
-//         const unitPrice = 1650; // price per chick in UGX
-
-//         // Fetch all chick orders from sales reps that have been approved or dispatched
-//         const orders = await chickOrder.find({
-//             status: { $in: ['approved', 'dispatched'] }
-//         }).populate('salesRep', 'name'); // so we can display the sales rep name
-
-//         // Calculate the total revenue
-//         const totalRevenue = orders.reduce((sum, order) => {
-//             return sum + (order.quantity * unitPrice);
-//         }, 0);
-
-//         // Render a Pug template to display the results
-//         res.render('manager/salesrep-revenue', {
-//             user: req.user,        // logged-in manager
-//             totalRevenue,          // sum of all revenue
-//             orders                 // list of orders for display
-//         });
-
-//     } catch (err) {
-//         console.error('Error calculating sales rep revenue:', err);
-//         req.flash('error', 'Could not calculate revenue.');
-//         res.redirect('/manager/dashboard');
-//     }
-// });
-
-// routes/manager.js (or your manager route file)
+//REVENUE
 router.get('/manager/revenue', ensureAuthenticated, ensureManager, async (req, res) => {
   try {
     const chickUnitPrice = 1650;

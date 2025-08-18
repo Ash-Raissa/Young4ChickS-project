@@ -136,30 +136,25 @@ block content
             else
               .alert.alert-info No recent feed stock information found.
 
-    .row.mt-4
+    .row.mt-3
       .col-md-12
         .card.shadow
           .card-header.text-white
             h5.card-title Revenue Summary
           .card-body
             .row
-              .col-md-3
+              .col-md-4
                 .card.bg-light
                   .card-body.text-center
                     h5.card-title Total Revenue
                     p.card-text.display-4= totalRevenue.toLocaleString()
-              .col-md-3
+              .col-md-4
                 .card.bg-light
                   .card-body.text-center
                     h5.card-title Feed Sales
                      p.card-text.display-4= feedSales.toLocaleString()
-              .col-md-3
+              .col-md-4
                 .card.bg-light
                   .card-body.text-center
                     h5.card-title Chick Sales
                      p.card-text.display-4= chickSales.totalChickSales.toLocaleString()
-              .col-md-3
-                .card.bg-light
-                  .card-body.text-center
-                    h5.card-title Outstanding
-                     p.card-text.display-4= totalAmountDue.toLocaleString()

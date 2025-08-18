@@ -25,7 +25,7 @@ router.get('/salesrep/dashboard', ensureAuthenticated, ensureSalesRep, async (re
     const orders = await chickOrder.find({ salesRep: salesRepId })
       .populate('farmerId', 'firstName lastName')
       .sort({ createdAt: -1 })
-      .limit(10);
+      .limit(5);
 
     // Farmers linked to this sales rep
     const farmers = await User.find({ role: 'farmer' }).lean();
