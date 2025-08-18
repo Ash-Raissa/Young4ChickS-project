@@ -17,21 +17,20 @@ router.get('/salesrep/dashboard', ensureAuthenticated, ensureSalesRep, async (re
     const pendingOrders = await chickOrder.countDocuments({ salesRep: salesRepId, status: 'pending' });
     const dispatchedOrders = await chickOrder.countDocuments({ salesRep: salesRepId, status: 'dispatched' });
 
-    const approvedOrders = await chickOrder.find({ salesRep: salesRepId, status: 'approved' });
-    const revenue = approvedOrders.reduce((sum, order) => sum + (order.quantity * unitPrice), 0);
+    // Revenue = only from dispatched orders
+    const dispatchedOrdersDocs = await chickOrder.find({ salesRep: salesRepId, status: 'dispatched' });
+    const revenue = dispatchedOrdersDocs.reduce((sum, order) => sum + (order.quantity * unitPrice), 0);
 
-    // Fetch recent orders
+    // Recent orders
     const orders = await chickOrder.find({ salesRep: salesRepId })
       .populate('farmerId', 'firstName lastName')
       .sort({ createdAt: -1 })
       .limit(10);
 
-    // Get farmers linked to this sales rep
+    // Farmers linked to this sales rep
     const farmers = await User.find({ role: 'farmer' }).lean();
 
-    // Calculate total purchases and last order
     for (const farmer of farmers) {
-      
       const farmerApprovedOrders = await chickOrder.find({
         farmerId: farmer._id,
         salesRep: salesRepId,
@@ -53,7 +52,7 @@ router.get('/salesrep/dashboard', ensureAuthenticated, ensureSalesRep, async (re
       totalSales,
       pendingOrders,
       dispatchedOrders,
-      revenue,
+      revenue: revenue.toLocaleString(),
       orders,
       farmers,
     });
