@@ -1,0 +1,266 @@
+body,tbody {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter',sans-serif;
+  background: white;
+  font-size: 14px;
+}
+
+/* Fixed Sidebar */
+#sidebarMenu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 200px;
+  background-color: rgb(31, 119, 31);
+  color: white;
+  padding-top: 20px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+#sidebarMenu .nav-link {
+  color: white;
+  padding: 12px 20px;
+  display: block;
+  font-weight: 500;
+}
+
+#sidebarMenu .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Main Content Area */
+.main-content {
+  margin-left: 200px; /* Same as sidebar width */
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* Stats Cards */
+.stats-card {
+  background: rgb(184, 241, 184);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.stats-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 1rem;
+  margin-top: 20px;
+}
+
+
+
+/* Table Styling */
+.table th, .table td {
+  vertical-align: middle;
+}
+
+.card.shadow {
+  border: none;
+  box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.05);
+}
+
+/* Badge Styles */
+.badge {
+  font-size: 0.65rem;
+  padding: 0.4em 0.7em;
+  border-radius: 0.5em;
+}
+
+/* Revenue Cards */
+.card.bg-light {
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.card-text.display-4 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Headers */
+.card-header {
+  text-transform:none;
+  font-size: 1rem;
+  background-color: rgb(31, 119, 31);
+}
+
+.nav.flex-column {
+  width: 100%;
+}
+
+.nav-item {
+  margin-bottom: 5px;
+}
+
+.nav-link {
+  color: white;
+  padding: 8px 13px; 
+  border-radius: 2px;
+  margin: 0 8px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.nav-link i {
+  width: 20px;
+  text-align: center;
+  margin-right: 8px;
+  font-size: 1rem;
+}
+
+h3, h2, h5 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: rgb(10, 121, 10);
+}
+
+
+table.table.custom-table {
+  font-size: 0.9rem;
+  overflow: hidden;
+}
+
+table.table.custom-table thead tr th {
+  background-color: rgb(5, 114, 5);
+  color: white;
+}
+
+
+table tbody tr:hover {
+  cursor: pointer;
+}
+
+/* Headline */
+h2.text-primary {
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.modal-title{
+  color: rgb(8, 88, 8);
+}
+
+
+/* Form groups spacing */
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* Form controls */
+.form-control {
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 15px;
+}
+
+button.btn-primary:hover {
+  background-color: rgb(30, 116, 30);
+  border-color: rgb(5, 51, 5);
+}
+
+/* Optional: hover effect */
+.modal-body {
+  background-color:white;
+}
+
+
+#btn-delete
+#btn-edit
+.btn {
+  padding: 2px 10;
+  font-size: 0.6; 
+  line-height: 1;
+}
+
+.dot {
+  height: 8px;
+  width: 8px;
+  background-color: red;
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  top: -5px;
+}
+
+.notification-unread {
+  background-color: #e6f7ff; /* light blue */
+  font-weight: 600;
+}
+
+.notification-unread {
+  font-weight: 600;
+  /* background-color: white;  optional */
+}
+
+.notification-read {
+  color: black; /* fallback, but overridden by text-dark class */
+  font-weight: normal;
+}
+
+
+.form-glass {
+  background: rgba(108, 241, 159, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 2rem;
+
+}
+
+#submitBtn {
+  background-color: #01381d;
+  color: white;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+#submitBtn:hover {
+  background-color: rgb(60, 158, 60);
+}
+
+input::placeholder,
+select {
+  font-size: 0.8rem;
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+  font-size: 0.8rem;
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: green;
+  box-shadow: 0 0 0 0.15rem rgba(4, 63, 18, 0.25);
+
+}
+
+
+
+
+
+
+
+
+
+

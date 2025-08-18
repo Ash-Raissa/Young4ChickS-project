@@ -1,0 +1,44 @@
+extends ./layout
+
+block content
+  .container-fluid
+    .card.shadow
+      .card-header.text-white
+        h3.text-white.mb-0 Registered Farmers
+
+      .card-body
+        .table-responsive
+          table.table.table-striped.table-hover.farmers-table
+            thead.bg-success.text-white
+              tr
+                th First Name
+                th Last Name
+                th Gender
+                th Phone Number
+                th Age
+                th National ID Number
+                th Location
+                th Registration Date
+                th Update
+                th Delete
+            tbody
+              if farmers.length
+                each farmer in farmers
+                  tr
+                    td= farmer.firstName
+                    td= farmer.lastName
+                    td= farmer.gender
+                    td= farmer.phone
+                    td= farmer.age
+                    td= farmer.nin
+                    td= farmer.address
+                    td= moment(farmer.registrationDate).format('DD-MM-YYYY')
+                    td 
+                      a.btn.btn-secondary.btn-sm(href='/updatefarmer/'+ farmer._id ) Update
+                    td 
+                      form(method='POST' action='/deletefarmer')
+                        input(type='hidden' name='id' value= farmer._id )
+                        button.btn.btn-danger.btn-sm(type='submit') Delete
+              else
+                tr
+                  td(colspan='12').text-center.text-muted No farmers found.

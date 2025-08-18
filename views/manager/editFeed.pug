@@ -1,0 +1,34 @@
+extends ./layout
+
+block content
+  .container.mt-5
+    .form-glass.p-4.rounded.shadow
+      h2.text-center.mb-4 Edit Feed Stock
+
+      form(method="POST", action='/feed-stock/' + feed._id)
+        .form-group
+          label(for='type') Type:
+          select#feedType.form-control(name='feedType')
+            option(value='') Select Type
+            option(value='starter', selected=feed.feedType === 'starter') Starter
+            option(value='grower', selected=feed.feedType === 'grower') Grower
+            option(value='finisher', selected=feed.feedType === 'finisher') Finisher
+
+        .form-group
+          label(for='quantity') Quantity (bags):
+          input#feedQuantity.form-control(
+            type='number',
+            name='quantity',
+            min='1',
+            value=feed.quantity
+          )
+
+        .form-group
+          label(for='stockDate') Arrival Date:
+          input#stockDate.form-control(
+            type='date',
+            name='stockDate',
+            value=feed.stockDate ? feed.stockDate.toISOString().substring(0, 10) : ''
+          )
+
+        button#submitBtn.btn.btn-success.btn-block.mt-3(type="submit") Update

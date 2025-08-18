@@ -1,0 +1,203 @@
+extends ../manager/layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-4
+    h2.mb-0 Requests Overview for #{currentUser.firstName} #{currentUser.lastName}
+    // New Request Button triggers modal
+    button.btn.btn-success(data-bs-toggle="modal", data-bs-target="#createRequestModal")
+      i.fa.fa-plus.me-1
+      | New Request
+
+  //Create Request Modal
+  #createRequestModal.modal.fade(tabindex='-1', aria-labelledby='createRequestModalLabel', aria-hidden='true')
+    .modal-dialog
+      .modal-content
+        .modal-header
+          h5#createRequestModalLabel.modal-title New Request
+          button.btn-close(type='button', data-bs-dismiss='modal', aria-label='Close')
+        form(action='/salesrep/new-order' method='POST')
+          .modal-body
+            .mb-3
+              label.form-label(for='farmerSelect') Select Farmer
+              select#farmerSelect.form-select(name='farmerId' required)
+                option(value='') Select Farmer 
+                each farmer in farmers
+                  option(value=farmer._id, data-farmer-type=farmer.type)= farmer.firstName + ' ' + farmer.lastName
+            .mb-3
+              label.form-label(for='farmerType') Farmer Type
+              select#farmerType.form-select(name='farmerType')
+                option(value='') Select Farmer Type
+                option(value='starter') Starter
+                option(value='returning') Returning
+            .mb-3
+              label.form-label(for='address') Address
+              input#address.form-control(type='text', name='address' placeholder='Enter address')
+            .mb-3
+              label.form-label(for='phoneNumber') Phone Number
+              input#phoneNumber.form-control(type='tel', name='phoneNumber' placeholder='Enter phone number')
+            .mb-3
+              label.form-label(for='farmerAge') Farmer Age (18-30)
+              input#farmerAge.form-control(type='number' name='farmerAge' min='18' max='30')
+            .mb-3
+              label.form-label(for='chickCategory') Chick Category
+              select#chickCategory.form-select(name='chickCategory')
+                option(value='') Select Chick Category
+                option(value='exotic') Exotic
+                option(value='local') Local
+            .mb-3
+              label.form-label(for='chickType') Chick Type
+              select#chickType.form-select(name='chickType')
+                option(value='') Select Chick Type
+                option(value='broiler') Broiler
+                option(value='layer') Layer
+            .mb-3
+              label.form-label(for='quantity') Number of Chicks
+              input#quantity.form-control(type='number' name='quantity' placeholder='Enter quantity' min='1')
+              small.form-text.text-muted#maxInfo Maximum: 500 chicks
+            .mb-3
+              label.form-label(for='requestedDate') Requested Date
+              input.form-control(type='date' name='requestedDate' required)
+          .modal-footer
+            button.btn.btn-secondary(type='button' data-bs-dismiss='modal') Close
+            button.btn.btn-primary(type='submit') Submit Request
+
+
+  // Pending Requests Card
+  .card.shadow.mb-4
+    .card-header
+      h3.text-white.mb-0 Pending Requests
+    .card-body
+      .table-responsive
+        table.table.table-striped.mb-0
+          thead
+            tr
+              th Order ID
+              th Farmer Name
+              th Number of Chicks
+              th Chick Type
+              th Chick Category
+              th Date
+          tbody
+            if pendingRequests && pendingRequests.length
+              each req in pendingRequests
+                tr
+                  td= req._id
+                  td= req.farmerId ? req.farmerId.firstName + ' ' + req.farmerId.lastName : 'Unknown'
+                  td= req.quantity
+                  td= req.chickType
+                  td= req.chickCategory
+                  td= moment(req.createdAt).format('DD-MM-YYYY')
+            else
+              tr
+                td(colspan="7") No pending requests.
+
+  // Approved Requests Card
+  .card.shadow.mb-4
+    .card-header
+      h3.text-white.mb-0 Approved Requests
+    .card-body
+      .table-responsive
+        table.table.table-striped.mb-0
+          thead
+            tr
+              th Request ID
+              th Farmer Name
+              th Number of Chicks
+              th Chick Type
+              th Chick Category
+              th Date
+          tbody
+            if approvedRequests && approvedRequests.length
+              each req in approvedRequests
+                tr
+                  td= req._id
+                  td= req.farmerId ? req.farmerId.firstName + ' ' + req.farmerId.lastName : 'Unknown'
+                  td= req.quantity
+                  td= req.chickType
+                  td= req.chickCategory
+                  td= moment(req.createdAt).format('DD-MM-YYYY')
+            else
+              tr
+                td(colspan="7") No approved requests.
+
+  // Dispatched Requests Card
+  .card.shadow.mb-4
+    .card-header
+      h3.text-white.mb-0 Dispatched Requests
+    .card-body
+      .table-responsive
+        table.table.table-striped.mb-0
+          thead
+            tr
+              th Request ID
+              th Farmer Name
+              th Number of Chicks
+              th Chick Type
+              th Chick Category
+              th Date
+          tbody
+            if dispatchedRequests && dispatchedRequests.length
+              each req in dispatchedRequests
+                tr
+                  td= req._id
+                  td= req.farmerId ? req.farmerId.firstName + ' ' + req.farmerId.lastName : 'Unknown'
+                  td= req.quantity
+                  td= req.chickType
+                  td= req.chickCategory
+                  td= moment(req.createdAt).format('DD-MM-YYYY')
+            else
+              tr
+                td(colspan="7") No dispatched requests.
+
+  // Cancelled Requests Card
+  .card.shadow.mb-4
+    .card-header.text-danger
+      h3.text-white.mb-0 Cancelled Requests
+    .card-body
+      .table-responsive
+        table.table.table-striped.mb-0
+          thead
+            tr
+              th Request ID
+              th Farmer Name
+              th Number of Chicks
+              th Chick Type
+              th Chick Category
+              th Date
+          tbody
+            if cancelledRequests && cancelledRequests.length
+              each req in cancelledRequests
+                tr
+                  td= req._id
+                  td= req.farmerId ? req.farmerId.firstName + ' ' + req.farmerId.lastName : 'Unknown'
+                  td= req.quantity
+                  td= req.chickType
+                  td= req.chickCategory
+                  td= moment(req.createdAt).format('DD-MM-YYYY')
+            else
+              tr
+                td(colspan="7") No cancelled requests.
+
+  script.
+    document.addEventListener('DOMContentLoaded', () => {
+      const farmerTypeSelect = document.getElementById('farmerType');
+      const quantityInput = document.getElementById('quantity');
+      const maxInfo = document.getElementById('maxInfo');
+
+      function updateMax() {
+        const type = farmerTypeSelect.value;
+        const max = type === 'starter' ? 100 : (type === 'returning' ? 500 : null);
+
+        if (max) {
+          quantityInput.max = max;
+          maxInfo.textContent = `Maximum: ${max} chicks`;
+          if (quantityInput.value > max) quantityInput.value = '';
+        } else {
+          quantityInput.removeAttribute('max');
+          maxInfo.textContent = 'Enter quantity';
+        }
+      }
+
+      farmerTypeSelect.addEventListener('change', updateMax);
+      updateMax();
+    });

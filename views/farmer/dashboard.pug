@@ -1,0 +1,112 @@
+extends ../manager/layout
+
+block content
+  .container-fluid
+    h3.mb-4 #{currentUser.firstName} #{currentUser.lastName}'s Dashboard 
+    p.text-secondary Track your chick and feed requests in one place.
+
+    // Quick Actions
+    .row.mb-4
+      .col-md-6.mb-3
+        a.btn.btn-outline-success.w-100(href="/requestForm") Request Chicks
+      .col-md-6.mb-3
+        a.btn.btn-outline-warning.w-100(href="/feed-order") Request Feed Stock
+
+    // Stats Grid
+    .dashboard-grid
+      .stats-card
+        .card-body
+          h5.card-title Total Requests
+          p.value= totalOrders
+      .stats-card
+        .card-body
+          h5.card-title Pending Requests
+          p.value= pendingOrders
+      .stats-card
+        .card-body
+          h5.card-title Approved Requests
+          p.value= approvedOrders
+
+    // Last Chick Request + Eligibility Card
+    .mb-4.card.shadow-sm
+      .card-header
+        h5.text-white.mb-0 Chicks Request Info
+      .card-body
+        h6.card-subtitle.mb-2.text-muted Last Chicks Request Date
+        p= lastRequestDate ? moment(lastRequestDate).format('DD-MM-YYYY') : 'No chick request yet'
+        hr
+        if nextEligibilityDate
+          h6.card-subtitle.mb-2.text-muted Eligibility
+          p.text-muted.mb-0 Next eligible for chicks on: #{moment(nextEligibilityDate).format('DD-MM-YYYY')}
+        else
+          h6.card-subtitle.mb-2.text-muted Eligibility
+          p.text-muted.mb-0 No chick request yet.
+
+    // Chick Request Status Card
+    .mb-4.card.shadow-sm
+      .card-header
+        h5.text-white.mb-0 Chick Request Status
+      .card-body.p-0
+        if chickRequests.length
+          table.table.table-hover.table-sm.table-striped.mb-0
+            thead
+              tr
+                th Date
+                th Quantity
+                th Type
+                th Category
+                th Status
+            tbody
+              each req in chickRequests
+                tr
+                  td #{moment(req.dateRequested).format('MMMM-DD-YYYY')}
+                  td #{req.quantity}
+                  td #{req.chickType}
+                  td #{req.chickCategory}
+                  td 
+                    span.badge(
+                      class= 
+                        req.status === 'dispatched' ? 'bg-primary' :
+                        req.status === 'approved' ? 'bg-success' :
+                        req.status === 'pending' ? 'bg-warning text-dark' :
+                        'bg-danger'
+                    ) #{req.status}
+                if req.status === 'dispatched'
+                  tr
+                    td(colspan='5')
+                      small.text-primary Your chicks are ready for pickup.
+        else
+          p.text-muted.p-3 No chick requests found.
+
+    // Feed Stock Request Card
+    .mb-4.card.shadow-sm
+      .card-header
+        h5.text-white.mb-0 Feed Order Status
+      .card-body.p-0
+        if feedOrders.length
+          table.table.table-hover.table-sm.table-striped.mb-0
+            thead
+              tr
+                th Date
+                th Quantity (bags)
+                th Type
+                th Status
+            tbody
+              each req in feedOrders
+                tr
+                  td #{moment(req.dateRequested).format('MMMM-DD-YYYY')}
+                  td #{req.quantity}
+                  td #{req.feedType}
+                  td 
+                    span.badge(
+                      class= 
+                        req.status === 'issued' ? 'bg-primary' :
+                        req.status === 'pending' ? 'bg-warning text-dark' :
+                        'bg-danger'
+                    ) #{req.status}
+                if req.status === 'issued'
+                  tr
+                    td(colspan='5')
+                      small.text-primary Your feed is ready for pickup.
+        else
+          p.text-muted.p-3 No feed requests found.

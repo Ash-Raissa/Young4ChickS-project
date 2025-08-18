@@ -1,0 +1,88 @@
+extends ../manager/layout  
+
+block content
+  .container-fluid
+    h3.mb-4 #{currentUser.firstName} #{currentUser.lastName}'s Dashboard
+    
+    // Quick Stats Cards
+    .dashboard-grid
+      .stats-card
+        .card-body
+          h5.card-title Total Sales
+          p.card-text #{totalSales || 0}
+      .stats-card
+        .card-body
+          h5.card-title Pending Orders
+          p.card-text #{pendingOrders || 0}
+      .stats-card
+        .card-body
+          h5.card-title Dispatched Orders
+          p.card-text #{dispatchedOrders || 0}
+      .stats-card
+        .card-body
+          h5.card-title Revenue Generated
+          p.card-text UGX #{revenue ? revenue.toLocaleString() : 0}
+
+    // Orders Card
+    .card.mb-4
+      .card-header.text-white
+        i.fas.fa-shopping-cart.me-2
+        | Orders
+      .card-body
+        table.table.table-striped
+          thead
+            tr
+              th Order ID
+              th Farmer Name
+              th Chick Type
+              th Chick Category
+              th Quantity
+              th Status
+              th Date
+          tbody
+            if orders && orders.length
+              each order in orders
+                tr
+                  td= order._id
+                  td= order.farmerId ? `${order.farmerId.firstName} ${order.farmerId.lastName}` : 'Unknown'
+                  td= order.chickType
+                  td= order.chickCategory
+                  td= order.quantity
+                  td
+                    if order.status === 'pending'
+                      span.badge.bg-warning.text-dark Pending
+                    else if order.status === 'approved'
+                      span.badge.bg-info Approved
+                    else if order.status === 'dispatched'
+                      span.badge.bg-success Dispatched
+                    else if order.status === 'cancelled'
+                      span.badge.bg-danger Cancelled
+                    else
+                      span.badge.bg-secondary #{order.status}
+                  td= moment(order.createdAt).format('DD-MM-YYYY')
+            else
+              tr
+                td(colspan="7") No orders found.
+
+    // Customers Card
+    .card
+      .card-header.text-white
+        i.fas.fa-users.me-2
+        | Customers
+      .card-body
+        table.table.table-bordered
+          thead
+            tr
+              th Farmer Name
+              th Total Purchases
+              th Last Order
+          tbody
+            if farmers && farmers.length
+              each farmer in farmers
+                tr
+                  td= `${farmer.firstName} ${farmer.lastName}`
+                  td= farmer.totalPurchases || 0
+                  td= farmer.lastOrder ? moment(farmer.lastOrder).format('DD-MM-YYYY') : 'N/A'
+            else
+              tr
+                td(colspan="3") No customers found.

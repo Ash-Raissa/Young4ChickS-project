@@ -1,0 +1,165 @@
+extends layout
+
+block content
+  .container-fluid
+    h3.mb-4 #{currentUser.firstName} #{currentUser.lastName}'s Dashboard 
+    
+    p.text-secondary Your control center for managing requests, stock, and poultry operations.
+  
+    .dashboard-grid
+      .stats-card
+        .card-body
+          h5.card-title Pending Requests
+          p.value= pendingOrders
+      .stats-card
+        .card-body
+          h5.card-title Approved Requests
+          p.value= approvedOrders
+      .stats-card
+        .card-body
+          h5.card-title Dispatched Orders
+          p.value= dispatchedOrders
+      .stats-card
+        .card-body
+          h5.card-title Total Farmers
+          p.value= totalFarmers
+
+    .row.mt-4
+      .col-md-6
+        .card.shadow
+          .card-header.text-white
+            h5.card-title Recent Chick Requests
+          .card-body
+            if recentRequests.length > 0
+              .table-responsive
+                table.table.table-hover
+                  thead
+                    tr
+                      th Farmer
+                      th Type
+                      th Category
+                      th Quantity
+                      th Date
+                      th Status
+                  tbody
+                    each request in recentRequests
+                      tr
+                        td= request.user ? request.user.firstName : 'Unknown'
+                        td= request.chickType
+                        td= request.chickCategory
+                        td= request.quantity
+                        td= moment(request.dateRequested).format('DD-MM-YYYY')
+                        td
+                          span.badge(class={
+                            'bg-warning text-dark': request.status === 'pending',
+                            'bg-success': request.status === 'approved',
+                            'bg-info text-white': request.status === 'dispatched',
+                            'bg-danger': request.status === 'canceled'
+                          })= request.status
+            else
+              .alert.alert-info No recent Chick requests found.
+      .col-md-6
+        .card.shadow
+          .card-header.text-white
+            h5.card-title Recent Feed Requests
+          .card-body
+            if feedOrders.length > 0
+              .table-responsive
+                table.table.table-hover
+                  thead
+                    tr
+                      th Farmer
+                      th Feed Type
+                      th Quantity
+                      th Status
+                      th Date
+                  tbody
+                    each order in feedOrders
+                      tr
+                        td= order.user ? order.user.firstName : 'Unknown'
+                        td= order.feedType
+                        td= order.quantity
+                        td
+                          span.badge(class={
+                            'bg-warning text-dark': order.status === 'pending',
+                            'bg-success': order.status === 'approved',
+                            'bg-info text-white': order.status === 'dispatched',
+                            'bg-danger': order.status === 'canceled'
+                          })= order.status
+                        td= moment(order.dateRequested).format('DD-MM-YYYY')
+            else
+              .alert.alert-info No feed orders found
+
+    .row.mt-4
+      .col-md-6
+        .card.shadow
+          .card-header.text-white
+            h5.card-title Chick Stock Overview
+          .card-body
+            if stock.length > 0
+              .table-responsive
+                table.table.table-hover
+                  thead
+                    tr
+                      th Category
+                      th Type
+                      th Quantity
+                      th Age (days)
+                  tbody
+                    each item in stock
+                      tr
+                        td= item.chickCategory
+                        td= item.chickType
+                        td= item.quantity
+                        td= item.ageInDays
+            else
+              .alert.alert-info No Chick stock information found.
+      .col-md-6
+        .card.shadow
+          .card-header.text-white
+            h5.card-title Feed Stock Overview
+          .card-body
+            if feedStock.length > 0
+              .table-responsive
+                table.table.table-hover
+                  thead
+                    tr
+                      th Type
+                      th Quantity (bags)
+                      th Stock Date
+                  tbody
+                    each item in feedStock
+                      tr
+                        td= item.feedType
+                        td= item.quantity
+                        td= moment(item.stockDate).format('DD-MM-YYYY')
+            else
+              .alert.alert-info No recent feed stock information found.
+
+    .row.mt-4
+      .col-md-12
+        .card.shadow
+          .card-header.text-white
+            h5.card-title Revenue Summary
+          .card-body
+            .row
+              .col-md-3
+                .card.bg-light
+                  .card-body.text-center
+                    h5.card-title Total Revenue
+                    p.card-text.display-4= totalRevenue.toLocaleString()
+              .col-md-3
+                .card.bg-light
+                  .card-body.text-center
+                    h5.card-title Feed Sales
+                     p.card-text.display-4= feedSales.toLocaleString()
+              .col-md-3
+                .card.bg-light
+                  .card-body.text-center
+                    h5.card-title Chick Sales
+                     p.card-text.display-4= chickSales.totalChickSales.toLocaleString()
+              .col-md-3
+                .card.bg-light
+                  .card-body.text-center
+                    h5.card-title Outstanding
+                     p.card-text.display-4= totalAmountDue.toLocaleString()

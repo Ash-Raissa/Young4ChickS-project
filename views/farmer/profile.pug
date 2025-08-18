@@ -1,0 +1,32 @@
+extends ../manager/layout
+
+block content
+  .container
+    h2.mb-4 Your Profile
+
+    table.table.table-striped
+      tbody
+        tr
+          th(scope="row") Name:
+          td #{currentUser.firstName} #{currentUser.lastName}
+        tr
+          th(scope="row") Age:
+          td #{currentUser.age}
+        tr
+          th(scope="row") Gender:
+          td #{currentUser.gender}
+        tr
+          th(scope="row") NIN:
+          td #{currentUser.nin}
+        tr
+          th(scope="row") Recommender:
+          td #{currentUser.recommenderName} (#{currentUser.recommenderNIN})
+        tr
+          th(scope="row") Contact:
+          td #{currentUser.phone}
+        tr
+          th(scope="row") Email:
+          td #{currentUser.email}
+        tr
+          th(scope="row") Residential Address:
+          td #{currentUser.address}
