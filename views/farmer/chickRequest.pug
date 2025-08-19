@@ -23,7 +23,7 @@ html(lang="en")
             h3.text-center.mb-4.title Chick Request Form
             p.request-description.text-center
               | Only registered young farmers (ages 18-30) can request chicks.
-              | Starter farmers must request exactly 100 chicks. Returning farmers may request between 101 and 500 chicks.
+              | Starter farmers can request up to 100 chicks. Returning farmers may request up to 500 chicks.
               | All fields are encouraged to be filled for proper processing.
 
             .card.shadow-sm.form-glass
@@ -127,10 +127,10 @@ html(lang="en")
           const qty = Number(form.quantity.value); 
           if (!error && (!qty || qty <= 0)) {
             error = 'Please enter a valid quantity.';
-          } else if (!error && farmerType === 'starter' && qty !== 100) {
-            error = 'Starter farmers must request exactly 100 chicks.';
-          } else if (!error && farmerType === 'returning' && (qty < 101 || qty > 500)) {
-            error = 'Returning farmers can request between 101 and 500 chicks.';
+          } else if (!error && farmerType === 'starter' && (qty < 1 || qty > 100)) {
+            error = 'Starter farmers can request up to 100 chicks.';
+          } else if (!error && farmerType === 'returning' && (qty < 1 || qty > 500)) {
+            error = 'Returning farmers can request up to 500 chicks.';
           }
 
           // Phone and address

@@ -27,19 +27,6 @@ router.get('/manager/dashboard', ensureAuthenticated, ensureManager, async (req,
         const recentRequests = await chickRequest.find().sort({ dateRequest: -1 })
             .limit(5).populate('user', 'firstName')
 
-        const chickSales = await chickRequest.aggregate([
-            { $match: { status: { $in: ['dispatched', 'approved'] } } },
-            {
-                $group: {
-                    _id: null,
-                    totalQuantity: { $sum: '$quantity' },
-                    totalChickSales: { $sum: { $multiply: ['$quantity', 1650] } }
-                }
-            }
-        ]);
-        const feedSales = feedOrders.reduce((total, order) => total + order.amountPaid, 0);
-        const totalRevenue = feedSales + (chickSales.length > 0 ? chickSales[0].totalChickSales : 0);
-
         res.render('manager/dashboard', {
             title: 'Manager Dashboard',
             currentUser: req.user,
@@ -52,9 +39,6 @@ router.get('/manager/dashboard', ensureAuthenticated, ensureManager, async (req,
             stock,
             feedStock,
             feedOrders,
-            totalRevenue,
-            feedSales,
-            chickSales: chickSales[0] || { totalQuantity: 0, totalChickSales: 0 },
             success
         });
 
