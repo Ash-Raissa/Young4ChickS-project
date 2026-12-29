@@ -56,7 +56,7 @@ The system provides a centralised platform for managing these operations and imp
 ## Technologies & Tools
 
 <p align="left">
-  <img src="https://skillicons.dev/icons?i=html,css,js,nodejs,mongodb,bootstrap" />
+  <img src="https://skillicons.dev/icons?i=html,css,js,nodejs,mongodb,bootstrap,git,github" />
 </p>
 
 - **Template Engine:** Pug
